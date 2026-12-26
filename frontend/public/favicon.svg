@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="vibesort-gradient" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B6CFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="#060B1A"/>
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#vibesort-gradient)"/>
+  <path d="M16 5.8c.7 5.4 3.8 8.5 9.2 9.2-5.4.7-8.5 3.8-9.2 9.2-.7-5.4-3.8-8.5-9.2-9.2 5.4-.7 8.5-3.8 9.2-9.2Z" fill="#FFFFFF"/>
+  <circle cx="23.4" cy="8.6" r="1.9" fill="#FFFFFF" fill-opacity=".92"/>
+</svg>

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --canvas: #060b1a;
+  --panel: #0b1330;
+  --card: #111b3f;
+  --elevated: #1a2554;
+
+  /* Brand and actions */
+  --brand: #5b6cff;
+  --brand-soft: #7f8cff;
+  --action: #4252e6;
+  --action-hover: #3442cc;
+  --action-active: #2d39b8;
+  --accent: #22d3ee;
+
+  /* Text */
+  --strong: #ffffff;
+  --body: #c8d0e8;
+  --muted: #8a94b8;
+
+  /* Lines and effects */
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --shadow-card: 0 24px 60px -28px rgba(2, 6, 23, 0.9), 0 1px 0 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-action: 0 14px 34px -14px rgba(66, 82, 230, 0.8);
+  --shadow-glow: 0 20px 60px -24px rgba(91, 108, 255, 0.55);
+
+  /* Type */
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* Shape and layout */
+  --radius-chip: 8px;
+  --radius-card: 14px;
+  --radius-panel: 24px;
+  --content-max: 1280px;
+  --header-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

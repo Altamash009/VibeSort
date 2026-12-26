@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-canvas: #060b1a;
+  --color-panel: #0b1330;
+  --color-card: #111b3f;
+  --color-elevated: #1a2554;
+  --color-brand: #5b6cff;
+  --color-brand-soft: #7f8cff;
+  --color-action: #4252e6;
+  --color-action-hover: #3442cc;
+  --color-action-active: #2d39b8;
+  --color-accent: #22d3ee;
+  --color-strong: #ffffff;
+  --color-body: #c8d0e8;
+  --color-muted: #8a94b8;
+  --color-line: rgba(255, 255, 255, 0.12);
+
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --radius-chip: 8px;
+  --radius-card: 14px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 24px 60px -28px rgba(2, 6, 23, 0.9), 0 1px 0 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-action: 0 14px 34px -14px rgba(66, 82, 230, 0.8);
+  --shadow-glow: 0 20px 60px -24px rgba(91, 108, 255, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--canvas);
+    color: var(--body);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--strong);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(91, 108, 255, 0.5);
+    color: #ffffff;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 12% 0%, rgba(91, 108, 255, 0.2) 0%, transparent 65%),
+    radial-gradient(45% 42% at 88% 6%, rgba(34, 211, 238, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, #060b1a 0%, #070d20 45%, #060b1a 100%);
+}
+
+.app-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 55% at 50% 0%, black 15%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 55% at 50% 0%, black 15%, transparent 78%);
+}
+
+.app-backdrop::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: rgba(91, 108, 255, 0.13);
+  filter: blur(120px);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-220%);
+  border-radius: 9999px;
+  background: var(--action);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  transition: transform 180ms var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.lift-card {
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    background-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.lift-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: 0 26px 52px -32px rgba(2, 6, 23, 0.95);
+}
+
+.rise-in {
+  animation: rise-in 620ms var(--ease-out) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.status-dot {
+  animation: soft-pulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lift-card:hover {
+    transform: none;
+  }
+}

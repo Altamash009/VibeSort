@@ -1,0 +1,23 @@
+[project]
+name = "vibesort-backend"
+version = "0.1.0"
+description = "VibeSort local-first Spark discovery and collaboration API."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastembed==0.10.0",
+    "flask>=3.1,<4",
+    "google-genai>=1.0,<2",
+    "numpy>=2.0,<3",
+    "sqlalchemy>=2.0,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
