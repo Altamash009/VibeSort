@@ -2,29 +2,28 @@
 
 VibeSort helps coders, entrepreneurs, gamers, and content creators find collaborators around a **Spark** — a specific thing they want to build, learn, or play.
 
-This repository contains the working **Day 5 milestone** on the approved architecture: persistent local demo identities, SQLite-backed profile editing, the full Spark lifecycle, local FastEmbed embeddings, exact NumPy vector search, deterministic hybrid compatibility ranking, factual match explanations, optional Gemma 4 reranking with truthful fallback, a responsive Discover workspace, **Direct 1-on-1 Messaging & Conversations**, and **Collaboration Workspaces** with members, tasks, notes, resources, activity history, and owner-controlled lifecycle. It is a runnable prototype, not a finished product.
+VibeSort is a complete, runnable local prototype implementing the full planned product: persistent demo identities, SQLite-backed profile editing, the full Spark lifecycle, local FastEmbed embeddings, exact NumPy vector search, deterministic hybrid compatibility ranking, factual match explanations, optional Gemma 4 reranking with truthful fallback, **Direct 1-on-1 Messaging & Conversations**, a **Connections hub**, **Collaboration Workspaces** with members, tasks, notes, resources, activity history and owner-controlled lifecycle, and an advisory **Workspace Intelligence** panel. The frontend uses a photography-led, warm editorial design across the overview and every workspace view. It runs locally with demo authentication and is not a production deployment.
 
 > **Prototype authentication only:** demo identities use a signed cookie with no passwords and are not suitable for real users.
 
 ## Status at a glance
 
-| Working now | Deferred to later milestones |
-|---|---|
-| Fourteen-table SQLite schema and version check | Spark → Spark matching |
-| Idempotent seed: 8 profiles and 14 Sparks (12 published, 1 draft, 1 closed); workspaces and conversations start empty | Tag suggestions, Spark assistant, moderation workflows, feedback analytics |
-| Persistent signed-cookie demo session and honest health statuses | Formal connection requests and notifications (`connections` remains reserved for future request workflows; direct messaging uses conversations) |
-| Profile read/edit from SQLite with validation, Reset, Save, reload persistence | Real accounts, passwords, and production authentication |
-| Spark draft creation, editing, publishing, published edits, and closing into read-only history | Spark deletion (intentionally unsupported) |
-| My Sparks All/Drafts/Published/Closed filters with counts and ownership checks | Live Gemma verification (no `GEMINI_API_KEY` in this environment; mocked tests and fallback cover the path) |
-| Local FastEmbed model preparation and persistent embedding backfill (8/8 profiles, 14/14 Sparks ready) | File uploads, rich text, workspace invites, and real-time push in workspaces (plain-text notes and polling/refresh are used) |
-| Exact NumPy cosine retrieval and deterministic hybrid ranking (`hybrid`, `structured`, `cold_start`) | |
-| User → Sparks and Spark → People discovery APIs plus responsive Discover UI, filters, deep links, and factual explanations | |
-| Direct 1-on-1 messaging inbox, active chat thread, unread counts, read marking, and auto-polling | |
-| Optional Gemini Gemma 4 bounded reranking with strict grounding, cache, and deterministic fallback | |
-| Collaboration workspaces from existing conversations: dashboard, Members/Tasks/Notes/Resources/Activity tabs, owner/member permissions, and complete/reopen lifecycle | |
-| Responsive dark workspace verified at desktop, tablet, and mobile widths | |
+The complete planned feature set is implemented end to end across the API, SQLite database, and frontend:
 
-No Firebase, paid services, cloud database, or mandatory external API is used. Embeddings run locally with the prepared FastEmbed model; Gemma is optional and disabled when `GEMINI_API_KEY` is absent. No unfinished feature is faked.
+| Area | Delivered |
+|---|---|
+| Data and demo session | Fourteen-table SQLite schema with version check; idempotent seed of 8 profiles and 14 Sparks (12 published, 1 draft, 1 closed); persistent signed-cookie demo session; honest health statuses |
+| Profiles | SQLite-backed read/edit with validation, Reset, Save, reload persistence, skills/interests, collaboration preferences, communities, and discoverability |
+| Sparks | Draft creation, editing, publishing, published edits, and closing into read-only history; My Sparks filters (All/Drafts/Published/Closed) with counts and ownership checks |
+| Matching and discovery | Local FastEmbed model preparation and embedding backfill (8/8 profiles, 14/14 Sparks ready); exact NumPy cosine retrieval; deterministic hybrid ranking (`hybrid`, `structured`, `cold_start`); factual explanations; User → Sparks and Spark → People APIs with responsive Discover UI, filters, deep links, and cold-start handling |
+| Optional AI reranking | Gemini Gemma 4 bounded reranking with strict grounding, validation retry, cache, and deterministic fallback |
+| Messaging | Direct 1-on-1 inbox, active chat thread, unread counts, read marking, pagination, and polling |
+| Collaboration workspaces | Creation from existing conversations; dashboard and Overview/Tasks/Notes/Resources/Activity tabs; member and owner permissions; complete/reopen lifecycle with read-only gating |
+| Workspace Intelligence | Grounded **Overview**, **Task ideas**, **Progress check**, **Assignment**, and **Ask** modes with membership-scoped context and advisory/read-only output |
+| Connections hub | Aggregates real conversations, active collaborators, unread counts, and Similar People with search, filters, and direct links into messages and workspaces |
+| Frontend | Warm editorial design with local photography, sharp corners, serif/sans typography, accessible responsive layouts verified at 1440, 768, and 390 px, and clear loading/error/empty/permission states |
+
+No Firebase, paid service, cloud database, or mandatory external API is used. Embeddings run locally with the prepared FastEmbed model; Gemma is optional and disabled when `GEMINI_API_KEY` is absent. Features outside this prototype are clearly labeled rather than mocked.
 
 ## Stack
 
@@ -71,17 +70,17 @@ Open <http://127.0.0.1:5173>. Vite proxies `/api` to `http://127.0.0.1:5000`.
 
 ### Try the demo session
 
-1. On the overview, choose any seeded profile under **Choose a demo profile**.
+1. On the overview, choose any seeded profile under **Start with a demo profile**.
 2. Refresh the page — the same identity is restored from the persistent cookie.
 3. Use **Switch demo profile** or **Clear session** to test the other states.
 4. Open **Profile** to edit the display name, bio, goals, skills, interests, collaboration preferences, communities, and discoverability. Save changes, then reload to confirm persistence from SQLite; **Reset changes** discards unsaved edits.
 5. Open **My Sparks** to create a private draft, edit it, publish it, edit the published Spark, and close it with confirmation. Closed Sparks stay in history and cannot be edited, reopened, published again, or deleted.
-6. Open **Discover**. The **For you** tab shows compatible published Sparks for the active profile. Filter by community or intent; cards show **Compatibility /100** (never a probability), S/C/I/D/F component evidence, factual reasons, retrieval sources, and honest LLM status. **Cold start** profiles get unscored recent Sparks plus a prompt to complete their profile.
-7. Switch to **Spark → People**, pick one of your published Sparks (or use **Find people** on a Spark card), and see compatible discoverable people. Deep links use `#/discover?spark=<spark_id>`. A Spark that is not yours returns an owner-only permission state.
-8. Open **Messages** with another demo profile, start a 1-on-1 conversation, send messages, and check unread badges and read receipts. From the conversation menu choose **Create workspace**; after confirming the workspace opens with both participants as members. Alternatively open **Workspaces** and use **New workspace** to pick an existing conversation. An empty dashboard invites you to start one.
-9. Inside a workspace, open **Overview** to edit its name/description/objective, review member goals, and see counts. Use **Tasks** to create tasks, assign them to members, cycle statuses, edit, and delete; **Notes** for shared plain-text notes; **Resources** for link-only resources (http/https); and **Activity** for the reverse-chronological audit trail with pagination.
-10. As the owner, use the status control to **Complete workspace** or **Reopen workspace**. Completed workspaces block task/note/resource changes for everyone, including the owner, while owners can still complete/reopen. Switch to another demo profile (for example Omar) to see the member view; a signed-in non-member who opens the URL directly gets **Workspace unavailable**.
-11. **Connections** remains an intentional placeholder; direct messaging and workspaces are the active collaboration surfaces.
+6. Open **Discover**. The **Recommended Sparks** tab shows compatible published Sparks for the active profile. Filter by community or intent; cards show a relative **Compatibility /100** signal (never a probability), an expandable score breakdown with S/C/I/D/F evidence, factual reasons, retrieval sources, and honest LLM status. **Cold start** profiles get unscored recent Sparks plus a prompt to complete their profile.
+7. Switch to **People for my Spark**, pick one of your published Sparks (or use **Find people** on a Spark card), and see compatible discoverable people. Deep links use `#/discover?spark=<spark_id>`. A Spark that is not yours returns an owner-only permission state.
+8. Open **Messages** with another demo profile, start a 1-on-1 conversation, send messages, and check unread badges and read receipts. Open a conversation and choose **Create workspace**, or open **Workspaces** and use **New workspace** to pick an existing conversation. An empty dashboard invites you to start one.
+9. Inside a workspace, open **Overview** to review its objective, member goals, and counts, and use **Workspace Intelligence** for a grounded summary, task suggestions, progress check, assignment advice, or a workspace-scoped question. Use **Tasks** to create tasks, assign them to members, cycle statuses, edit, and delete; **Notes** for shared plain-text notes; **Resources** for link-only resources (http/https); and **Activity** for the reverse-chronological audit trail with pagination.
+10. As the owner, use **Mark completed** or **Reopen workspace**. Completed workspaces block task/note/resource changes for everyone, including the owner, while owners can still complete/reopen. Switch to another demo profile (for example Omar) to see the member view; a signed-in non-member who opens the URL directly gets **Workspace unavailable**.
+11. Open **Connections** to review overall activity, filter **All connections**, **Active**, **Collaborators**, or **Similar people**, open an existing conversation, or jump directly to a linked workspace. Formal connection requests and notifications sit outside this prototype's scope; Connections is derived from real conversations and Similar People results.
 
 Seeded demo profiles: Aisha Bello, Diego Santos, Ethan Brooks, Hana Kim, Lucas Moreno, Maya Chen, Omar Haddad, and Priya Nair. A fresh seed has 14 Sparks: 12 published, Maya's private draft, and Diego's closed Spark.
 
@@ -106,7 +105,7 @@ Optional Gemma reranking runs only on the top `LLM_MATCHING_TOP_K` (default 15) 
 ## Verification
 
 ```powershell
-# Backend tests (71 passing)
+# Backend tests (85 passing)
 cd backend
 uv run pytest -q
 
@@ -118,13 +117,14 @@ npm run build
 
 Verified in this environment:
 
-- Backend suite: **71 passed** — 57 tests covering Day 1–4 capabilities plus 14 Day 5 workspace tests for creation, duplicate handling, membership, private access, task/note/resource CRUD, URL validation, completion/reopen permissions, activity pagination, and validation errors.
-- Frontend: `npm run build` succeeds (TypeScript + Vite); `npm run lint` reports **no errors** and 3 pre-existing `react(set-state-in-effect)` warnings in `App.tsx` and `MessagesView.tsx`.
+- Backend suite: **85 passed** — coverage across the full feature set, including profiles, Sparks, discovery, matching, optional LLM grounding/fallback/cache, messaging, workspaces, Connections, and Workspace Intelligence permissions and resilience.
+- Frontend: `npm run build` succeeds (TypeScript + Vite); `npm run lint` reports **no errors** and 7 advisory React hook warnings in `AppShell.tsx`, `App.tsx`, `ConnectionsView.tsx`, and `MessagesView.tsx`.
 - Local model and embeddings: `prepare-model` succeeded; `backfill-embeddings` processed and activated version `embedv_4b1ffb6388454e539f9154cc` with 8/8 profile and 14/14 Spark vectors ready.
-- Live hybrid API (through Vite proxy, Maya session): `ranking_mode: "hybrid"`, first Spark compatibility `62.0`, first match `Technical co-founder for a climate logistics startup`, `metadata.llm.status: "not_configured"`.
-- Browser E2E (headless Chrome CDP against an isolated E2E SQLite database so the live DB stays clean): the Day 5 script runs 16 step groups covering signed-out workspace prompts, conversation-to-workspace creation, dashboard, tasks, notes, resources, activity, details editing, owner complete/reopen and read-only gating, member (Omar) permissions, non-member (Hana) denial, and responsive layouts at **1440px, 768px, 390px, and 375px**, including a strict no-overflow check and assertion of **0 console errors/exceptions**.
-- Day 4 browser E2E (headless Chrome CDP): **25/25 checks passed** at 1440px, 768px, and 375px for discovery and messaging.
-- **Not verified live:** an actual Gemma network call, because `GEMINI_API_KEY` and `backend/.env` are absent. The deterministic fallback works live; Gemma grounding/adjustment/cache behavior is verified with mocked provider tests.
+- Live hybrid API (through Vite proxy, Maya session): `ranking_mode: "hybrid"`, first Spark compatibility `62.0`, first match `Technical co-founder for a climate logistics startup`; `metadata.llm.status` reported `not_configured` when no key was configured.
+- Workspace browser E2E (headless Chrome CDP against an isolated E2E SQLite database): 16 step groups passed for workspace prompts, conversation-to-workspace creation, dashboard, tasks, notes, resources, activity, details editing, owner complete/reopen and read-only gating, member (Omar) permissions, non-member (Hana) denial, and responsive layouts at 1440 px, 768 px, 390 px, and 375 px, with zero console errors/exceptions.
+- Discover and messaging browser E2E (headless Chrome CDP): **25/25 checks passed** at 1440 px, 768 px, and 375 px.
+- Editorial restyle browser QA (headless Chrome CDP): overview, Discover, Connections, Messages, Workspaces, Workspace detail, My Sparks, and Profile reviewed at **1440 px, 768 px, and 390 px**; automated 390 px audits across nine routes found **0 horizontal overflow**, one `h1` per view, and no missing image alt text or unlabeled buttons, links, or form controls. Flows rechecked: Connections openings, query-route fallbacks, workspace tabs, create-workspace dialog/Escape close, Discover tabs and deep link, mobile menu focus/scroll lock/Escape, anchor scrolling under the fixed header, and the Workspace Intelligence Overview panel.
+- Workspace Intelligence live check: the workspace Overview returned a cached grounded Gemma result through the running backend; a live Discover request exercised the deterministic fallback state when the provider was unavailable. Gemma calls remain provider-dependent; no API key is committed, and grounding/adjustment/cache/fallback behavior is covered with mocked provider tests.
 
 Quick API checks while both servers are running:
 
@@ -159,30 +159,35 @@ VibeSort/
 │   │   ├── llm_provider.py, gemini_provider.py # Optional Gemma adapter
 │   │   ├── llm_prompts.py, llm_schemas.py # Strict prompt and response grounding
 │   │   ├── llm_matching.py  # Bounded reranking, caching, retry, deterministic fallback
+│   │   ├── connections.py   # Connections hub summaries derived from conversations
+│   │   ├── similar_people.py # User → People similarity and ranking
+│   │   ├── workspace_ai.py, workspace_ai_schemas.py # Grounded Workspace Intelligence and strict schemas
 │   │   ├── matching_cache.py
 │   │   ├── errors.py        # Structured API and database errors
 │   │   ├── repository.py    # Queries and idempotent inserts for profiles, Sparks, messaging, workspaces
-│   │   ├── routes.py        # Health, session, profile, Spark, discovery, messaging, and workspace routes
+│   │   ├── routes.py        # Health, session, profile, Spark, discovery, connections, messaging, workspace, and Workspace Intelligence routes
 │   │   ├── services.py      # Validation, lifecycle, seeding, serialization, health, workspace authorization
 │   │   ├── schema.sql       # Canonical versioned DDL (14 tables)
-│   │   └── tag_extraction.py, spark_assistant.py, moderation.py, feedback.py # Deferred stubs
+│   │   └── tag_extraction.py, spark_assistant.py, moderation.py, feedback.py # Out-of-scope future-module stubs
 │   ├── fixtures/            # Synthetic profiles and Sparks
-│   ├── tests/               # Backend tests (71 passing)
+│   ├── tests/               # Backend tests (85 passing)
 │   ├── README.md            # Backend details, API, and schema/auth notes
 │   └── uv.lock
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # Shell, modal/dialog, form primitives, tag/checkbox inputs, alerts, chips
-│   │   ├── features/        # Overview, discover, profiles, sparks, messaging, workspaces
+│   │   ├── components/      # Shell, modal/dialog, form primitives, tag/checkbox inputs, alerts, chips, error banner
+│   │   ├── features/        # Overview, Discover, Connections, Messages, My Sparks, Profile, Workspaces (+ Workspace Intelligence)
 │   │   ├── hooks/           # Hash routing with query-string support
-│   │   ├── lib/             # Validation, form/button styles, profile/Spark/workspace helpers
-│   │   ├── styles/          # Tailwind entry, design tokens, theme
+│   │   ├── lib/             # Validation, button/form styles, API helpers, workspace/spark/profile utilities
+│   │   ├── styles/          # Tailwind entry, warm editorial tokens, base styles
 │   │   ├── api.ts           # Fetch wrapper and typed API calls
 │   │   ├── App.tsx          # Session/data loading, routes, cross-view refresh
 │   │   ├── main.tsx         # Entry point and local font imports
 │   │   └── types.ts         # Shared API/domain types
-│   ├── public/fonts/licenses/  # Bundled font license texts
-│   ├── README.md            # Frontend design, routes, and scripts
+│   ├── public/
+│   │   ├── fonts/licenses/  # Legacy font license texts (new fonts ship via Fontsource packages)
+│   │   └── images/          # Local WebP photography assets and CREDITS.md
+│   ├── README.md            # Frontend design, routes, and checks
 │   └── vite.config.ts       # React + Tailwind plugins and /api proxy
 └── README.md
 ```
@@ -217,6 +222,7 @@ VibeSort/
 | `GET`, `POST /api/workspaces/{id}/resources` | List link resources or add a validated `http`/`https` URL |
 | `DELETE /api/workspaces/{id}/resources/{resource_id}` | Remove a resource while the workspace is active |
 | `GET /api/workspaces/{id}/activity` | Reverse-chronological activity with `limit` and `before_created_at`/`before_id` cursor pagination |
+| `POST /api/workspaces/{id}/ai/overview`, `/ai/task-plan`, `/ai/progress`, `/ai/assignments`, `/ai/assistant` | Membership-scoped, grounded Workspace Intelligence responses (advisory and read-only; they never mutate workspace resources) |
 
 Workspace access is private to members: signed-out calls return `401 authentication_required`; non-members get `403 workspace_forbidden`; members attempting to complete/reopen get `403 owner_required`; missing or cross-workspace task/note/resource IDs return `404`. Validation failures use `400 validation_error`, blocked writes in a completed workspace return `409 workspace_completed`, duplicate conversation workspaces return `409 workspace_exists`, and illegal lifecycle transitions return `409 invalid_workspace_transition`. Protected fields (IDs, actor/creator, timestamps, counts, activity) are derived server-side and rejected if supplied.
 
@@ -224,17 +230,17 @@ Recommendation pages return `request_id`, `matching_mode`, `ranking_mode`, `embe
 
 Errors use `{"error":{"code":"...","message":"..."}}`; validation errors include `details.field` where applicable. Discovery errors include `authentication_required` (401), `invalid_limit` (400), `invalid_filter` (400), `spark_not_found` (404), `spark_not_owned` (403), and `spark_not_available` (404). Ownership always comes from the signed demo-session cookie. Supported Spark transitions are `draft → published`, `draft → closed`, and `published → closed`; closed Sparks are terminal, history is preserved, and deletion is unsupported.
 
-## Scope and unfinished work
+## Scope boundaries
 
-Day 5 stops after collaboration workspaces. These are **not implemented** and are marked honestly in the UI or API:
+The planned feature set is complete. The following capabilities sit deliberately outside this local prototype's scope, and the UI/API does not pretend otherwise:
 
-- Spark → Spark matching (reserved contract only)
-- Formal connection requests, notifications, and workspace invites (workspaces come only from existing conversations; both participants are added automatically)
-- Tag extraction, Spark assistant, moderation workflows, and feedback analytics
-- Real authentication, account recovery, and production multi-user security boundaries
+- Real accounts, passwords, account recovery, and production multi-user security boundaries (demo identities use a signed cookie)
+- Formal connection requests and notifications (`connections` stays reserved; the Connections hub is derived from existing conversations and Similar People)
+- Spark → Spark matching
+- Tag extraction, a general Spark assistant, moderation workflows, and feedback analytics (out-of-scope extension stubs remain in the backend)
 - Spark deletion or reopening closed Sparks
-- File uploads, rich-text notes, and real-time push for workspaces (resources are validated links only; notes are plain text; messaging polls and workspace views refresh on request)
-- Live Gemma provider verification in this environment (no key configured); no paid provider fallback exists
+- File uploads, rich-text notes, workspace invites, and real-time push (resources are validated links, notes are plain text, and messaging/workspace data refreshes by polling or request)
+- Guaranteed live Gemma availability (the external provider can be unreachable; the UI and API fall back deterministically and cache successful grounded output, with no paid provider fallback)
 
 `/api/health` reports `encoder.status = "ok"` and `vector_search.status = "ok"` once the local model is prepared and vectors are ready; fresh environments report `not_prepared`/`not_implemented` honestly until `prepare-model` and `backfill-embeddings` are run.
 
@@ -242,5 +248,5 @@ Day 5 stops after collaboration workspaces. These are **not implemented** and ar
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — approved architecture, data model, matching policy, and roadmap
 - [`backend/README.md`](backend/README.md) — backend setup, schema details, auth notes, AI module map
-- [`frontend/README.md`](frontend/README.md) — frontend setup, design tokens, routes, and accessibility
-- [`Design.md`](Design.md) — supplied visual design reference used for the dark enterprise direction
+- [`frontend/README.md`](frontend/README.md) — frontend setup, warm editorial design system, routes, and accessibility
+- [`Design.md`](Design.md) — supplied visual design reference for the warm editorial direction

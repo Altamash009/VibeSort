@@ -52,13 +52,13 @@ export const WORKSPACE_STATUS_META: Record<
   active: {
     label: 'Active',
     description: 'Members can plan, edit, and complete work.',
-    badgeClasses: 'border-[#4ADE80]/30 bg-[#4ADE80]/10 text-[#C8F7DD]',
-    dotClasses: 'bg-[#4ADE80]',
+    badgeClasses: 'border-[#5f7355]/30 bg-[#5f7355]/10 text-[#3f5239]',
+    dotClasses: 'bg-[#5f7355]',
   },
   completed: {
     label: 'Completed',
     description: 'Read-only. The owner can reopen it if work continues.',
-    badgeClasses: 'border-accent/30 bg-accent/10 text-[#B9F3FC]',
+    badgeClasses: 'border-accent/30 bg-accent/10 text-[#7e432c]',
     dotClasses: 'bg-accent',
   },
 }
@@ -66,11 +66,11 @@ export const WORKSPACE_STATUS_META: Record<
 export const WORKSPACE_ROLE_META: Record<WorkspaceRole, EnumMeta> = {
   owner: {
     label: 'Owner',
-    badgeClasses: 'border-brand/40 bg-brand/15 text-[#E0E4FF]',
+    badgeClasses: 'border-brand/40 bg-brand/15 text-[#7e432c]',
   },
   member: {
     label: 'Member',
-    badgeClasses: 'border-white/15 bg-white/[0.05] text-body',
+    badgeClasses: 'border-line bg-panel/70 text-body',
   },
 }
 
@@ -80,42 +80,42 @@ export const TASK_STATUS_META: Record<
 > = {
   todo: {
     label: 'To do',
-    badgeClasses: 'border-white/15 bg-white/[0.05] text-body',
+    badgeClasses: 'border-line bg-panel/70 text-body',
     columnHint: 'Ready to pick up',
-    columnDot: 'bg-[#8A94B8]',
-    countClasses: 'border-white/10 bg-white/[0.04] text-body',
+    columnDot: 'bg-[#6b5f57]',
+    countClasses: 'border-line bg-panel/60 text-body',
   },
   in_progress: {
     label: 'In progress',
-    badgeClasses: 'border-[#FBBF24]/30 bg-[#FBBF24]/10 text-[#FDE68A]',
+    badgeClasses: 'border-[#a67c3d]/30 bg-[#a67c3d]/10 text-[#7a5722]',
     columnHint: 'Actively being worked on',
-    columnDot: 'bg-[#FBBF24]',
-    countClasses: 'border-[#FBBF24]/25 bg-[#FBBF24]/10 text-[#FDE68A]',
+    columnDot: 'bg-[#a67c3d]',
+    countClasses: 'border-[#a67c3d]/25 bg-[#a67c3d]/10 text-[#7a5722]',
   },
   done: {
     label: 'Done',
-    badgeClasses: 'border-[#4ADE80]/30 bg-[#4ADE80]/10 text-[#C8F7DD]',
+    badgeClasses: 'border-[#5f7355]/30 bg-[#5f7355]/10 text-[#3f5239]',
     columnHint: 'Completed work',
-    columnDot: 'bg-[#4ADE80]',
-    countClasses: 'border-[#4ADE80]/25 bg-[#4ADE80]/10 text-[#C8F7DD]',
+    columnDot: 'bg-[#5f7355]',
+    countClasses: 'border-[#5f7355]/25 bg-[#5f7355]/10 text-[#3f5239]',
   },
 }
 
 export const TASK_PRIORITY_META: Record<WorkspaceTaskPriority, EnumMeta> = {
   low: {
     label: 'Low',
-    badgeClasses: 'border-white/15 bg-white/[0.04] text-muted',
-    dotClasses: 'bg-[#8A94B8]',
+    badgeClasses: 'border-line bg-panel/60 text-muted',
+    dotClasses: 'bg-[#6b5f57]',
   },
   medium: {
     label: 'Medium',
-    badgeClasses: 'border-brand/35 bg-brand/15 text-[#DDE2FF]',
-    dotClasses: 'bg-brand-soft',
+    badgeClasses: 'border-[#a67c3d]/35 bg-[#a67c3d]/10 text-[#7a5722]',
+    dotClasses: 'bg-[#a67c3d]',
   },
   high: {
     label: 'High',
-    badgeClasses: 'border-[#FF8A3D]/40 bg-[#FF8A3D]/15 text-[#FFD7BD]',
-    dotClasses: 'bg-[#FF9F5A]',
+    badgeClasses: 'border-[#8c3b2e]/40 bg-[#8c3b2e]/[0.08] text-[#7e3327]',
+    dotClasses: 'bg-[#8c3b2e]',
   },
 }
 
@@ -191,10 +191,7 @@ export function isValidResourceUrl(value: string): boolean {
     if (parsed.username || parsed.password) {
       return false
     }
-    return (
-      parsed.hostname === 'localhost' ||
-      parsed.hostname.includes('.')
-    )
+    return parsed.hostname === 'localhost' || parsed.hostname.includes('.')
   } catch {
     return false
   }

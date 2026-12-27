@@ -42,15 +42,17 @@ function SkillGroup({
       <p className="flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-muted uppercase">
         <span
           aria-hidden="true"
-          className={`h-1.5 w-1.5 rounded-full ${
-            tone === 'offer' ? 'bg-brand-soft' : 'bg-[#FF8A3D]'
+          className={`h-1.5 w-1.5 rounded-none ${
+            tone === 'offer' ? 'bg-brand-soft' : 'bg-[#9a5b3f]'
           }`}
         />
         {title}
       </p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {visible.length > 0 ? (
-          visible.map((item) => <SkillChip key={item} label={item} tone={tone} />)
+          visible.map((item) => (
+            <SkillChip key={item} label={item} tone={tone} />
+          ))
         ) : (
           <span className="text-xs text-muted">Not listed</span>
         )}
@@ -74,13 +76,8 @@ export function ProfileSummary({
   return (
     <article
       aria-label={`${isFull ? 'Profile' : 'Demo profile'} for ${profile.display_name}`}
-      className="relative overflow-hidden rounded-panel border border-line bg-card/80 p-6 shadow-card backdrop-blur-xl sm:p-7"
+      className="relative overflow-hidden rounded-none border border-line bg-card/80 p-6 sm:p-7"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl"
-      />
-
       <div className="relative">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
@@ -90,7 +87,7 @@ export function ProfileSummary({
               size={isFull ? 'xl' : 'lg'}
             />
             <div className="min-w-0">
-              <p className="text-[0.68rem] font-semibold tracking-[0.18em] text-brand-soft uppercase">
+              <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-accent uppercase">
                 {isFull ? 'Your profile' : 'Exploring as'}
               </p>
               <h2 className="mt-1 font-display text-2xl leading-tight font-bold text-strong">
@@ -103,7 +100,7 @@ export function ProfileSummary({
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.08] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.1em] text-[#B9F3FC] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-accent/25 bg-accent/[0.08] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.1em] text-[#7e432c] uppercase">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {isFull ? 'Editable' : 'Demo'}
           </span>
@@ -114,7 +111,7 @@ export function ProfileSummary({
             profile.communities.map((community) => (
               <span
                 key={community}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-body"
+                className="inline-flex items-center gap-1.5 rounded-none border border-line bg-panel/70 px-2.5 py-1 text-xs font-medium text-body"
               >
                 <UsersRound className="h-3 w-3 text-muted" aria-hidden="true" />
                 {labelForCommunity(community)}
@@ -144,7 +141,7 @@ export function ProfileSummary({
 
         {isFull && (
           <>
-            <div className="mt-6 rounded-card border border-line bg-panel/70 p-4">
+            <div className="mt-6 rounded-none border border-line bg-panel/70 p-4">
               <h3 className="flex items-center gap-2 font-display text-sm font-semibold text-strong">
                 <Target className="h-4 w-4 text-accent" aria-hidden="true" />
                 What I&apos;m working toward
@@ -189,7 +186,7 @@ export function ProfileSummary({
               </div>
             </div>
 
-            <dl className="mt-6 grid gap-3 rounded-card border border-line bg-panel/50 p-4 text-sm sm:grid-cols-3">
+            <dl className="mt-6 grid gap-3 rounded-none border border-line bg-panel/50 p-4 text-sm sm:grid-cols-3">
               <div>
                 <dt className="text-xs text-muted">Discoverable</dt>
                 <dd className="mt-0.5 font-medium text-strong">
@@ -199,7 +196,9 @@ export function ProfileSummary({
               <div>
                 <dt className="text-xs text-muted">Moderation</dt>
                 <dd className="mt-0.5 font-medium text-strong">
-                  {profile.moderation_state === 'allowed' ? 'Allowed' : 'Blocked'}
+                  {profile.moderation_state === 'allowed'
+                    ? 'Allowed'
+                    : 'Blocked'}
                 </dd>
               </div>
               <div>
@@ -222,7 +221,7 @@ export function ProfileSummary({
             </p>
             <a
               href="#/profile"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[#B9C1FF] transition-colors hover:text-white"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-none px-2 text-sm font-semibold text-[#7e432c] transition-colors hover:text-strong"
               aria-label={`Open ${profile.display_name}'s profile`}
             >
               View profile

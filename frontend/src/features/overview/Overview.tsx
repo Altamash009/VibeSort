@@ -1,35 +1,23 @@
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   CircleAlert,
-  Compass,
-  Handshake,
-  Lightbulb,
+  FolderKanban,
   LoaderCircle,
   LogOut,
-  Plus,
-  ShieldCheck,
+  MessageSquare,
   Sparkles,
-  UserRound,
-  UsersRound,
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Avatar } from '../../components/Avatar'
 import { Button } from '../../components/Button'
 import { buttonClasses } from '../../lib/buttonStyles'
-import { SkillChip } from '../../components/SkillChip'
-import type { Route } from '../../hooks/useHashRoute'
-import type {
-  DemoProfile,
-  HealthResponse,
-  SessionResponse,
-} from '../../types'
+import type { DemoProfile, SessionResponse } from '../../types'
 import { DemoProfileSelector } from '../profiles/DemoProfileSelector'
-import { ProfileSummary } from '../profiles/ProfileSummary'
 
 interface OverviewProps {
   session: SessionResponse
   profiles: DemoProfile[]
-  health: HealthResponse
   selectingId: string | null
   selectorOpen: boolean
   actionError: string | null
@@ -39,136 +27,133 @@ interface OverviewProps {
   onSignOut: () => void
 }
 
-interface WorkspaceModule {
-  route: Exclude<Route, 'overview'>
-  title: string
-  status: 'Planned' | 'Ready'
+interface Community {
+  id: string
+  number: string
+  name: string
+  image: string
+  imageAlt: string
   description: string
-  icon: LucideIcon
 }
 
-const STEPS: Array<{ title: string; body: string; icon: LucideIcon }> = [
+const SHELL = 'mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16'
+const EYEBROW = 'text-[0.66rem] font-semibold tracking-[0.24em] uppercase'
+
+const COMMUNITIES: Community[] = [
   {
-    title: 'Say what you want to make happen',
-    body: 'A Spark captures a concrete goal, the skills you need, and what you can offer in return.',
-    icon: Lightbulb,
+    id: 'coders',
+    number: '01',
+    name: 'Coders',
+    image: '/images/community-coders.webp',
+    imageAlt: 'A laptop open to source code in warm studio light.',
+    description:
+      'Engineers and designers who want to build something real with people who complement their craft.',
   },
   {
-    title: 'Find complementary people',
-    body: 'Matching combines semantic relevance with explicit skills, intent, and community context.',
-    icon: UsersRound,
+    id: 'startup',
+    number: '02',
+    name: 'Startup Enthusiasts',
+    image: '/images/community-startup.webp',
+    imageAlt: 'Two founders talking over a laptop at a wooden table.',
+    description:
+      'Founders and early collaborators looking for a co-builder, a fresh perspective, or the first step.',
   },
   {
-    title: 'Start with context',
-    body: 'Connect through a specific Spark and keep the conversation grounded in what you both want to build.',
-    icon: Handshake,
+    id: 'gamers',
+    number: '03',
+    name: 'Gamers',
+    image: '/images/community-gamers.webp',
+    imageAlt: 'Gamers wearing headsets at a row of computers.',
+    description:
+      'Players and teams looking for people to compete with, learn from, and build communities around.',
+  },
+  {
+    id: 'creators',
+    number: '04',
+    name: 'Content Creators',
+    image: '/images/community-creators.webp',
+    imageAlt: 'A creator recording a video at home with a camera on a tripod.',
+    description:
+      'Filmmakers, writers, and streamers looking for collaborators who bring another craft to the frame.',
   },
 ]
 
-const WORKSPACE_MODULES: WorkspaceModule[] = [
+const STEPS = [
   {
-    route: 'discover',
-    title: 'Discover',
-    status: 'Ready',
-    description:
-      'See Sparks and people ranked by deterministic hybrid compatibility, with factual reasons and optional Gemma explanations.',
-    icon: Compass,
+    title: 'Shape your profile',
+    body: 'Name what you can offer, what you want to learn, the communities you belong to, and the goals that matter.',
   },
   {
-    route: 'my-sparks',
-    title: 'My Sparks',
-    status: 'Ready',
-    description:
-      'Draft a concrete ask, publish it when it is ready, and close it when the right people are found.',
+    title: 'Publish a Spark',
+    body: 'Describe one concrete thing you want to build, learn, play, or create — and the skills you need to get there.',
+  },
+  {
+    title: 'Discover with context',
+    body: 'Hybrid matching combines meaning, skills, intent, and community so the strongest fits rise above the noise.',
+  },
+  {
+    title: 'Begin the conversation',
+    body: 'Start with a specific reason to talk, then carry the momentum into a shared workspace.',
+  },
+]
+
+const EXPLANATION_SIGNALS = [
+  {
+    number: '01',
+    title: 'Shared intent',
+    body: 'You are both looking to build, learn, play, or create in a similar way.',
+  },
+  {
+    number: '02',
+    title: 'Complementary skills',
+    body: 'What one person offers lines up with what the other is looking for.',
+  },
+  {
+    number: '03',
+    title: 'Community and context',
+    body: 'Common ground in communities, interests, and goals gives the conversation a place to start.',
+  },
+]
+
+const AI_CAPABILITIES = [
+  {
+    number: '01',
+    title: 'Semantic vector search',
+    body: 'Embeddings retrieve people and Sparks by meaning and context, not just keyword overlap.',
+  },
+  {
+    number: '02',
+    title: 'Hybrid ranking',
+    body: 'Deterministic signals — skills, intent, community, goals, and freshness — balance semantic relevance for a grounded shortlist.',
+  },
+  {
+    number: '03',
+    title: 'Grounded explanations',
+    body: 'Optional Gemma assessments explain shared ground, complementary strengths, and gaps using available profile and Spark data. When the model is unavailable, deterministic reasons remain.',
+  },
+]
+
+const COLLABORATION_FEATURES = [
+  {
+    icon: MessageSquare,
+    title: 'Conversations with a reason',
+    body: 'Every thread can stay tied to the Spark that started it.',
+  },
+  {
+    icon: FolderKanban,
+    title: 'A shared place to follow through',
+    body: 'Tasks, notes, resources, and activity keep the work visible to both people.',
+  },
+  {
     icon: Sparkles,
-  },
-  {
-    route: 'connections',
-    title: 'Connections',
-    status: 'Planned',
-    description:
-      'Send Spark-specific requests and keep conversations tied to the thing you are making.',
-    icon: Handshake,
-  },
-  {
-    route: 'profile',
-    title: 'Profile',
-    status: 'Ready',
-    description:
-      'Edit your name, bio, skills, goals, collaboration preferences, and discoverability. Changes save directly to SQLite.',
-    icon: UserRound,
+    title: 'Optional AI that stays on the record',
+    body: 'Grounded workspace summaries help clarify progress and next steps without replacing the facts.',
   },
 ]
 
-function SparkPatternPreview() {
-  return (
-    <div className="relative">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-6 rounded-[2.5rem] bg-brand/10 blur-2xl"
-      />
-      <div className="relative overflow-hidden rounded-panel border border-line bg-card/80 p-6 shadow-card backdrop-blur-xl sm:p-7">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-accent/10 blur-3xl"
-        />
-        <div className="relative">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-[0.68rem] font-semibold tracking-[0.2em] text-muted uppercase">
-              The Spark pattern
-            </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[0.66rem] font-medium text-muted">
-              Example
-            </span>
-          </div>
-
-          <p className="mt-5 font-display text-2xl leading-snug font-semibold text-strong">
-            “Find a React teammate for a civic-tech hackathon.”
-          </p>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-card border border-[#FF8A3D]/25 bg-[#FF8A3D]/[0.07] p-4">
-              <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-[#FFC59E] uppercase">
-                Looking for
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <SkillChip label="Product strategy" tone="need" />
-                <SkillChip label="User research" tone="need" />
-                <SkillChip label="Storytelling" tone="need" />
-              </div>
-            </div>
-            <div className="rounded-card border border-brand/25 bg-brand/[0.08] p-4">
-              <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-[#C9CFFF] uppercase">
-                Can offer
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <SkillChip label="React" tone="offer" />
-                <SkillChip label="TypeScript" tone="offer" />
-                <SkillChip label="UI/UX design" tone="offer" />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-start gap-2.5 rounded-card border border-line bg-panel/60 px-4 py-3 text-sm leading-6 text-body">
-            <Sparkles
-              className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-              aria-hidden="true"
-            />
-            <p>
-              Matched on complementary skills, shared intent, and community
-              context — not job titles.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export function Overview({
+function EntrySection({
   session,
   profiles,
-  health,
   selectingId,
   selectorOpen,
   actionError,
@@ -178,183 +163,52 @@ export function Overview({
   onSignOut,
 }: OverviewProps) {
   const profile = session.authenticated ? session.profile : null
-  const communityCount = new Set(
-    profiles.flatMap((item) => item.communities),
-  ).size
-  const encoderStatus = health.encoder.status.replace(/_/g, ' ')
-  const vectorStatus = health.vector_search.status.replace(/_/g, ' ')
-
-  const stats = [
-    {
-      value: health.database.profiles,
-      label: 'Demo profiles',
-      detail: 'Synthetic identities in SQLite',
-    },
-    {
-      value: health.database.published_sparks,
-      label: 'Published Sparks',
-      detail: 'Concrete things people want to make happen',
-    },
-    {
-      value: communityCount,
-      label: 'Communities',
-      detail: 'Represented across demo profiles',
-    },
-  ]
 
   return (
-    <div>
-      <section
-        aria-labelledby="hero-heading"
-        className="grid items-center gap-10 py-4 sm:py-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12"
-      >
-        <div className="rise-in">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1 text-[0.68rem] font-semibold tracking-[0.16em] text-[#B9F3FC] uppercase">
-              <span
-                aria-hidden="true"
-                className="status-dot h-1.5 w-1.5 rounded-full bg-accent"
-              />
-              Local workspace
-            </span>
-            <span className="text-xs text-muted">
-              Local prototype · SQLite-backed
-            </span>
-          </div>
-
-          <h1
-            id="hero-heading"
-            className="mt-6 max-w-[13ch] font-display text-[clamp(2.5rem,5.4vw,4.35rem)] leading-[1.03] font-bold tracking-[-0.035em] text-strong"
-          >
-            What do you want to make happen?
-          </h1>
-
-          {profile ? (
-            <p className="mt-6 max-w-xl text-base leading-7 text-body sm:text-lg sm:leading-8">
-              You&apos;re exploring as{' '}
-              <span className="font-semibold text-strong">
-                {profile.display_name}
-              </span>
-              . Your profile, Sparks, and Discover matches are live in local
-              SQLite — update your details, draft a Spark, or explore compatible
-              people and Sparks. Connections arrive next.
-            </p>
-          ) : (
-            <p className="mt-6 max-w-xl text-base leading-7 text-body sm:text-lg sm:leading-8">
-              VibeSort connects coders, entrepreneurs, gamers, and creators
-              around a Spark — a specific thing you want to build, learn, or
-              play. Start with a demo profile to edit your profile, publish
-              Sparks, and explore personalized matches.
-            </p>
-          )}
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {profile ? (
-              <>
-                <a href="#/my-sparks" className={buttonClasses('primary')}>
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  Create a Spark
-                </a>
-                <a href="#/discover" className={buttonClasses('secondary')}>
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  Discover matches
-                </a>
-                <a href="#/profile" className={buttonClasses('secondary')}>
-                  <UserRound className="h-4 w-4" aria-hidden="true" />
+    <section
+      id="demo-profiles"
+      aria-labelledby="demo-profiles-heading"
+      className="scroll-mt-24 border-y border-line bg-panel"
+    >
+      <div className={`${SHELL} py-16 lg:py-24`}>
+        {profile ? (
+          <>
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <p className={`${EYEBROW} text-accent`}>Demo identity</p>
+                <div className="mt-5 flex items-center gap-4">
+                  <Avatar
+                    name={profile.display_name}
+                    community={profile.communities[0]}
+                    size="lg"
+                  />
+                  <div>
+                    <h2
+                      id="demo-profiles-heading"
+                      className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-none text-strong"
+                    >
+                      You&rsquo;re exploring as {profile.display_name}.
+                    </h2>
+                    <p className="mt-2 text-sm leading-6 text-body">
+                      Switch identities to see VibeSort through another
+                      synthetic participant.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-3">
+                <a href="#/profile" className={buttonClasses('primary')}>
                   Edit my profile
                 </a>
-              </>
-            ) : (
-              <>
-                <a href="#demo-profiles" className={buttonClasses('primary')}>
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                  Choose a demo profile
-                </a>
-                <a href="#how-it-works" className={buttonClasses('secondary')}>
-                  How it works
-                </a>
-              </>
-            )}
-          </div>
-
-          <p className="mt-5 flex items-center gap-2 text-xs text-muted">
-            <ShieldCheck className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-            Local demo session · no password required
-          </p>
-        </div>
-
-        <div className="rise-in" style={{ animationDelay: '90ms' }}>
-          {profile ? (
-            <ProfileSummary profile={profile} variant="compact" />
-          ) : (
-            <SparkPatternPreview />
-          )}
-        </div>
-      </section>
-
-      <section aria-label="Workspace summary" className="mt-12 sm:mt-16">
-        <div className="grid gap-3 sm:grid-cols-3">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-card border border-line bg-white/[0.03] px-5 py-4 backdrop-blur-sm"
-            >
-              <p className="font-display text-3xl font-bold tracking-[-0.03em] text-strong">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-sm font-medium text-body">{stat.label}</p>
-              <p className="mt-0.5 text-xs leading-5 text-muted">
-                {stat.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden="true"
-              className="status-dot h-1.5 w-1.5 rounded-full bg-accent"
-            />
-            Local SQLite data
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>Encoder: {encoderStatus}</span>
-          <span aria-hidden="true">·</span>
-          <span>Vector search: {vectorStatus}</span>
-        </p>
-      </section>
-
-      {profile ? (
-        <section
-          aria-labelledby="demo-identity-heading"
-          className="mt-14 scroll-mt-36 sm:mt-20 lg:scroll-mt-28"
-        >
-          <div className="rounded-panel border border-line bg-panel/60 p-6 backdrop-blur-sm sm:p-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
-                  Demo identity
-                </p>
-                <h2
-                  id="demo-identity-heading"
-                  className="mt-2 font-display text-2xl font-bold text-strong sm:text-3xl"
-                >
-                  You&apos;re exploring as {profile.display_name}
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-body">
-                  Switch demo profiles to see VibeSort through another synthetic
-                  participant. Your choice is stored in a signed cookie and
-                  restored when you refresh.
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap gap-2.5">
                 <Button
                   variant="secondary"
                   onClick={onToggleSelector}
                   aria-expanded={selectorOpen}
                   aria-controls="demo-profile-selector"
                 >
-                  {selectorOpen ? 'Hide profile switcher' : 'Switch demo profile'}
+                  {selectorOpen
+                    ? 'Hide profile switcher'
+                    : 'Switch demo profile'}
                 </Button>
                 <Button
                   variant="ghost"
@@ -377,7 +231,7 @@ export function Overview({
             {actionError && !selectorOpen && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2.5 rounded-card border border-[#FF8A3D]/30 bg-[#FF8A3D]/10 px-4 py-3 text-sm leading-6 text-[#FFD7BD]"
+                className="mt-6 flex items-start gap-2.5 border border-[#8c3b2e]/35 bg-[#8c3b2e]/[0.06] px-4 py-3 text-sm leading-6 text-[#7e3327]"
               >
                 <CircleAlert
                   className="mt-0.5 h-4 w-4 shrink-0"
@@ -386,167 +240,526 @@ export function Overview({
                 <span>{actionError}</span>
               </div>
             )}
-          </div>
 
-          {selectorOpen && (
-            <div
-              id="demo-profile-selector"
-              className="mt-6 scroll-mt-36 lg:scroll-mt-28"
-            >
+            {selectorOpen && (
+              <div id="demo-profile-selector" className="mt-10">
+                <DemoProfileSelector
+                  profiles={profiles}
+                  activeProfileId={profile.id}
+                  selectingId={selectingId}
+                  error={actionError}
+                  onSelect={onSelectProfile}
+                />
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="max-w-3xl">
+              <p className={`${EYEBROW} text-accent`}>Enter the workspace</p>
+              <h2
+                id="demo-profiles-heading"
+                className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.25rem)] leading-[0.98] tracking-[-0.025em] text-strong"
+              >
+                Start with a demo profile.
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-body">
+                Choose one of {profiles.length} seeded identities to explore
+                VibeSort end to end. No password is needed; your choice is
+                stored in a signed cookie and restored when you refresh.
+              </p>
+            </div>
+            <div className="mt-10">
               <DemoProfileSelector
                 profiles={profiles}
-                activeProfileId={profile.id}
+                activeProfileId={null}
                 selectingId={selectingId}
                 error={actionError}
                 onSelect={onSelectProfile}
               />
             </div>
-          )}
-        </section>
-      ) : (
-        <section
-          id="demo-profiles"
-          aria-labelledby="demo-profiles-heading"
-          className="mt-14 scroll-mt-36 sm:mt-20 lg:scroll-mt-28"
-        >
-          <div className="mb-6 max-w-2xl">
-            <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
-              Start here
-            </p>
-            <h2
-              id="demo-profiles-heading"
-              className="mt-2 font-display text-3xl font-bold text-strong sm:text-4xl"
-            >
-              Choose a demo profile
-            </h2>
-            <p className="mt-3 text-base leading-7 text-body">
-              Pick a seeded identity to enter the workspace. VibeSort stores your
-              choice in a signed cookie, so a refresh keeps you in the same demo
-              session.
-            </p>
-          </div>
-          <DemoProfileSelector
-            profiles={profiles}
-            activeProfileId={null}
-            selectingId={selectingId}
-            error={actionError}
-            onSelect={onSelectProfile}
-          />
-        </section>
-      )}
+          </>
+        )}
+      </div>
+    </section>
+  )
+}
 
+export function Overview(props: OverviewProps) {
+  const { session } = props
+  const profile = session.authenticated ? session.profile : null
+  const entryHref = profile ? '#/discover' : '#demo-profiles'
+  const primaryHeroCta = profile ? '#/discover' : '#demo-profiles'
+
+  return (
+    <div className="bg-canvas">
       <section
-        id="how-it-works"
-        aria-labelledby="how-it-works-heading"
-        className="mt-16 scroll-mt-36 sm:mt-24 lg:scroll-mt-28"
+        aria-labelledby="hero-heading"
+        className="relative isolate flex min-h-[100svh] overflow-hidden bg-[#1b1411] text-[#f3eee6]"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
-              How it works
-            </p>
-            <h2
-              id="how-it-works-heading"
-              className="mt-2 font-display text-3xl font-bold text-strong sm:text-4xl"
-            >
-              From a goal to the right people.
-            </h2>
-            <p className="mt-3 text-base leading-7 text-body">
-              A Spark is a concrete ask. VibeSort looks beyond job titles to find
-              people who complement what you can already do.
-            </p>
-          </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-muted">
-            Matching and connections are next
-          </span>
-        </div>
+        <picture className="absolute inset-0 -z-20 block h-full w-full">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/images/hero-community-mobile.webp"
+            type="image/webp"
+          />
+          <img
+            src="/images/hero-community.webp"
+            alt="An editorial collage of four communities: a coder at work, a founder pitching to a team, a gamer at a competition desk, and a content creator filming with a camera and ring light."
+            className="h-full w-full object-cover object-center"
+            width={2400}
+            height={1350}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[#1b1411]/60 md:bg-[#1b1411]/25 lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#1b1411]/80 via-[#1b1411]/30 to-transparent lg:block"
+        />
 
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {STEPS.map((step, index) => {
-            const StepIcon = step.icon
-            return (
-              <li
-                key={step.title}
-                className="lift-card rounded-panel border border-line bg-card/60 p-6"
+        <div
+          className={`${SHELL} relative z-10 flex min-h-[100svh] w-full flex-col justify-end pt-32 pb-14 sm:pt-36 sm:pb-16 lg:justify-center lg:pt-32 lg:pb-24`}
+        >
+          <div className="rise-in max-w-[700px]">
+            <p className={`${EYEBROW} flex items-center gap-3 text-[#e3c1a7]`}>
+              <span
+                aria-hidden="true"
+                className="inline-block h-px w-8 bg-[#e3c1a7]"
+              />
+              Four communities, one room
+            </p>
+
+            <h1
+              id="hero-heading"
+              className="mt-6 font-display text-[clamp(2.9rem,8.2vw,7.75rem)] leading-[0.91] font-normal tracking-[-0.03em] text-[#f8f1e8]"
+            >
+              Find Your People.
+              <br />
+              <em className="font-light text-[#d9a887]">
+                Build What&rsquo;s Next.
+              </em>
+            </h1>
+
+            <p className="mt-7 max-w-[34rem] text-[0.98rem] leading-7 text-[#f3eee6]/85 sm:text-lg sm:leading-8">
+              An intelligent space where coders, founders, gamers, and creators
+              discover people who share their ambition.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href={primaryHeroCta}
+                className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#f3eee6] px-6 text-sm font-semibold text-[#2b231f] transition-colors duration-200 hover:bg-[#f8f1e8] focus-visible:outline-[#f3eee6]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold tracking-[0.08em] text-brand-soft">
-                    0{index + 1}
+                Explore VibeSort
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#communities"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#f3eee6]/45 px-6 text-sm font-semibold text-[#f8f1e8] transition-colors duration-200 hover:border-[#f3eee6] hover:bg-[#f3eee6]/10 focus-visible:outline-[#f3eee6]"
+              >
+                Discover Communities
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <ol
+              aria-label="Communities on VibeSort"
+              className="mt-12 grid max-w-[620px] grid-cols-2 gap-x-6 gap-y-3 border-t border-[#f3eee6]/20 pt-5 sm:grid-cols-4 sm:gap-x-4"
+            >
+              {COMMUNITIES.map((community) => (
+                <li
+                  key={community.id}
+                  className="text-[0.62rem] font-semibold tracking-[0.14em] text-[#f3eee6]/85 uppercase"
+                >
+                  <span className="mr-2 text-[#d9a887]">
+                    {community.number}
                   </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-card border border-white/10 bg-white/[0.04] text-accent">
-                    <StepIcon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                </div>
-                <h3 className="mt-6 font-display text-xl leading-snug font-semibold text-strong">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-body">{step.body}</p>
-              </li>
-            )
-          })}
-        </ol>
+                  {community.name}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section
-        aria-labelledby="workspace-heading"
-        className="mt-16 sm:mt-24"
+        id="communities"
+        aria-labelledby="communities-heading"
+        className="scroll-mt-20 bg-canvas py-24 lg:py-36"
       >
-        <div className="max-w-2xl">
-          <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
-            Inside the workspace
-          </p>
-          <h2
-            id="workspace-heading"
-            className="mt-2 font-display text-3xl font-bold text-strong sm:text-4xl"
-          >
-            {profile ? 'Where to next?' : 'What you will be able to do'}
-          </h2>
-          <p className="mt-3 text-base leading-7 text-body">
-            Four spaces keep discovery, action, and follow-through separate —
-            and every module tells you honestly what is ready today.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {WORKSPACE_MODULES.map((module) => {
-            const ModuleIcon = module.icon
-            const isReady = module.status === 'Ready'
-            return (
-              <a
-                key={module.route}
-                href={`#/${module.route}`}
-                className="lift-card group flex h-full flex-col rounded-panel border border-line bg-card/60 p-6"
+        <div className={SHELL}>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className={`${EYEBROW} text-accent`}>Built for the curious</p>
+              <h2
+                id="communities-heading"
+                className="mt-4 font-display text-[clamp(2.6rem,5.4vw,5rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-brand-soft">
-                    <ModuleIcon className="h-5 w-5" aria-hidden="true" />
+                Four communities.
+                <br />
+                <em className="text-mocha">One place to build.</em>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-7 text-body lg:pb-2">
+              Different disciplines, shared ambition. VibeSort helps each find
+              the people who complete the picture.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:mt-16 xl:grid-cols-4">
+            {COMMUNITIES.map((community) => (
+              <a
+                key={community.id}
+                href="#/discover"
+                aria-label={`Explore ${community.name} on Discover`}
+                className="group block"
+              >
+                <article>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-elevated sm:aspect-[4/5]">
+                    <img
+                      src={community.image}
+                      alt={community.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      width={1000}
+                      height={1250}
+                      className="h-full w-full object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:object-center"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#1b1411]/80 via-[#1b1411]/10 to-transparent"
+                    />
+                    <span className="absolute top-4 left-4 font-display text-2xl leading-none text-[#f3eee6]">
+                      {community.number}
+                    </span>
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <p className="text-[0.6rem] font-semibold tracking-[0.22em] text-[#e8d8c7]/80 uppercase">
+                        Community
+                      </p>
+                      <h3 className="mt-1.5 font-display text-[1.9rem] leading-[0.95] text-[#f8f1e8]">
+                        {community.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-6 text-body">
+                    {community.description}
+                  </p>
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-accent/40 pb-1 text-[0.66rem] font-semibold tracking-[0.16em] text-accent uppercase transition-colors group-hover:border-strong group-hover:text-strong">
+                    Explore community
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span
-                    className={`rounded-full border px-2.5 py-1 text-[0.66rem] font-semibold tracking-[0.1em] uppercase ${
-                      isReady
-                        ? 'border-accent/25 bg-accent/[0.08] text-[#B9F3FC]'
-                        : 'border-white/10 bg-white/[0.04] text-muted'
-                    }`}
-                  >
-                    {module.status}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold text-strong">
-                  {module.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-body">
-                  {module.description}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B9C1FF] transition-colors group-hover:text-white">
-                  Open {module.title}
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
+                </article>
               </a>
-            )
-          })}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="connections-heading"
+        className="bg-panel py-24 lg:py-36"
+      >
+        <div
+          className={`${SHELL} grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24`}
+        >
+          <div>
+            <p className={`${EYEBROW} text-accent`}>Meaningful connections</p>
+            <h2
+              id="connections-heading"
+              className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong"
+            >
+              Discover meaningful
+              <br />
+              <em className="text-mocha">connections.</em>
+            </h2>
+            <p className="mt-6 max-w-lg text-base leading-7 text-body">
+              Not a feed of faces. A focused view of people who fit the thing
+              you are trying to make — and a clear explanation of why.
+            </p>
+            <p className="mt-4 max-w-lg text-base leading-7 text-body">
+              VibeSort looks past job titles and surface keywords to understand
+              what you bring, what you need, and where you want to go next.
+            </p>
+            <a href="#/discover" className="editorial-link mt-8">
+              Explore Discover
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="border border-line-strong bg-card p-7 sm:p-10 lg:p-12">
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-4 text-[0.62rem] font-semibold tracking-[0.18em] uppercase">
+              <span className="text-muted">How a match is explained</span>
+              <span className="text-accent">VibeSort</span>
+            </div>
+
+            <p className="mt-9 text-[0.62rem] font-semibold tracking-[0.2em] text-accent uppercase">
+              Why this fits
+            </p>
+            <p className="mt-3 font-display text-[clamp(2.2rem,3.8vw,3.4rem)] leading-[1.02] text-strong italic">
+              &ldquo;Shared direction,
+              <br />
+              different strengths.&rdquo;
+            </p>
+
+            <ol className="mt-9 border-t border-line">
+              {EXPLANATION_SIGNALS.map((signal) => (
+                <li
+                  key={signal.number}
+                  className="grid grid-cols-[2.25rem_1fr] gap-3 border-b border-line py-5"
+                >
+                  <span className="font-display text-xl leading-none text-accent">
+                    {signal.number}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.4rem] leading-none text-strong">
+                      {signal.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-body">
+                      {signal.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-7 flex items-start gap-3 bg-panel/70 p-4 text-xs leading-5 text-muted">
+              <Sparkles
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <p>
+                Explanations are drawn from declared profile and Spark
+                information — never from invented credentials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="how-it-works-heading"
+        className="bg-canvas py-24 lg:py-36"
+      >
+        <div className={SHELL}>
+          <div className="max-w-3xl">
+            <p className={`${EYEBROW} text-accent`}>How VibeSort works</p>
+            <h2
+              id="how-it-works-heading"
+              className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong"
+            >
+              From first thought
+              <br />
+              <em className="text-mocha">to first message.</em>
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-7 text-body">
+              Built around concrete intents, not endless browsing. Each step
+              gives the next conversation a stronger place to begin.
+            </p>
+          </div>
+
+          <ol className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="border-t border-line-strong pt-5">
+                <span className="font-display text-5xl leading-none text-accent">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-7 font-display text-[1.75rem] leading-tight text-strong">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-body">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <EntrySection {...props} />
+
+      <section
+        aria-labelledby="ai-discovery-heading"
+        className="bg-[#2b231f] text-[#f3eee6]"
+      >
+        <div
+          className={`${SHELL} grid gap-14 py-24 lg:grid-cols-[0.95fr_1.05fr] lg:gap-24 lg:py-36`}
+        >
+          <div>
+            <p className={`${EYEBROW} text-[#d9a887]`}>AI-powered discovery</p>
+            <h2
+              id="ai-discovery-heading"
+              className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.028em] text-[#f8f1e8]"
+            >
+              Less noise.
+              <br />
+              <em className="text-[#d9a887]">More signal.</em>
+            </h2>
+            <p className="mt-6 max-w-lg text-base leading-7 text-[#f3eee6]/70">
+              VibeSort combines semantic search, structured compatibility, and
+              optional Gemma assessment to bring the right people into view.
+              Every ranking stays anchored in declared skills, intents,
+              communities, and goals.
+            </p>
+            <a
+              href="#/discover"
+              className="mt-9 inline-flex min-h-11 items-center gap-2 border-b border-[#f3eee6]/40 pb-1 text-[0.7rem] font-semibold tracking-[0.16em] text-[#f8f1e8] uppercase transition-colors hover:border-[#f8f1e8] focus-visible:outline-[#f3eee6]"
+            >
+              See discovery in action
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <div className="mt-12 max-w-lg border-l border-[#d9a887]/70 pl-5 text-xs leading-5 text-[#f3eee6]/60">
+              Compatibility scores are relative signals for ranking and
+              explanation — never probabilities of success.
+            </div>
+          </div>
+
+          <ol className="border-t border-[#f3eee6]/15">
+            {AI_CAPABILITIES.map((capability) => (
+              <li
+                key={capability.number}
+                className="grid gap-4 border-b border-[#f3eee6]/15 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-6 lg:py-9"
+              >
+                <span className="font-display text-4xl leading-none text-[#d9a887]">
+                  {capability.number}
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.9rem] leading-none text-[#f8f1e8]">
+                    {capability.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#f3eee6]/65">
+                    {capability.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="collaboration-heading"
+        className="bg-canvas py-24 lg:py-36"
+      >
+        <div
+          className={`${SHELL} grid items-center gap-14 lg:grid-cols-2 lg:gap-20`}
+        >
+          <div>
+            <div className="aspect-[3/2] overflow-hidden bg-elevated">
+              <img
+                src="/images/collaboration.webp"
+                alt="A small team talking through a project around a shared desk."
+                loading="lazy"
+                decoding="async"
+                width={1500}
+                height={1000}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="mt-3 text-[0.68rem] tracking-[0.14em] text-muted uppercase">
+              A shared table. A shared objective.
+            </p>
+          </div>
+
+          <div>
+            <p className={`${EYEBROW} text-accent`}>From match to momentum</p>
+            <h2
+              id="collaboration-heading"
+              className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong"
+            >
+              Great conversations
+              <br />
+              deserve a place to
+              <br />
+              <em className="text-mocha">become work.</em>
+            </h2>
+            <p className="mt-6 max-w-lg text-base leading-7 text-body">
+              A good introduction is only the beginning. VibeSort keeps the
+              reason for talking in view while giving both people a calm space
+              to plan, share, and follow through.
+            </p>
+
+            <ul className="mt-8 border-t border-line">
+              {COLLABORATION_FEATURES.map((feature) => {
+                const Icon = feature.icon
+                return (
+                  <li
+                    key={feature.title}
+                    className="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-5"
+                  >
+                    <Icon
+                      className="mt-1 h-5 w-5 text-accent"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3 className="font-display text-[1.45rem] leading-tight text-strong">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-6 text-body">
+                        {feature.body}
+                      </p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#/workspaces" className={buttonClasses('primary')}>
+                Open workspaces
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#/connections" className={buttonClasses('secondary')}>
+                View connections
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="final-cta-heading"
+        className="bg-[#7a5c4c] text-[#f8f1e8]"
+      >
+        <div
+          className={`${SHELL} grid gap-10 py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20 lg:py-36`}
+        >
+          <div>
+            <p className={`${EYEBROW} text-[#f0d6bf]`}>
+              Start something together
+            </p>
+            <h2
+              id="final-cta-heading"
+              className="mt-4 font-display text-[clamp(3rem,6.4vw,6.2rem)] leading-[0.92] font-normal tracking-[-0.03em] text-[#f8f1e8]"
+            >
+              Your Next Collaboration
+              <br />
+              <em className="text-[#f0d6bf]">Starts Here.</em>
+            </h2>
+          </div>
+
+          <div className="lg:pb-2">
+            <p className="max-w-sm text-base leading-7 text-[#f8f1e8]/85">
+              Bring the thing you want to make. Find the people who make it
+              possible.
+            </p>
+            <a
+              href={entryHref}
+              className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 bg-[#f8f1e8] px-7 text-sm font-semibold text-[#2b231f] transition-colors duration-200 hover:bg-[#f3eee6] focus-visible:outline-[#f8f1e8]"
+            >
+              Start Exploring
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <p className="mt-4 text-xs leading-5 text-[#f8f1e8]/65">
+              Coders · Startup Enthusiasts · Gamers · Content Creators
+            </p>
+          </div>
         </div>
       </section>
     </div>

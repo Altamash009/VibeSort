@@ -11,14 +11,8 @@ import {
 import { Button } from '../../components/Button'
 import { SkillChip } from '../../components/SkillChip'
 import { buttonClasses } from '../../lib/buttonStyles'
-import {
-  formatSparkDate,
-  SPARK_STATUS_META,
-} from '../../lib/spark'
-import {
-  labelForCommunity,
-  labelForIntent,
-} from '../../lib/profile'
+import { formatSparkDate, SPARK_STATUS_META } from '../../lib/spark'
+import { labelForCommunity, labelForIntent } from '../../lib/profile'
 import type { Spark } from '../../types'
 import { ModerationNotice, SparkStatusBadge } from './SparkStatusBadge'
 
@@ -61,10 +55,10 @@ export function SparkCard({
       id={`spark-card-${spark.id}`}
       tabIndex={-1}
       aria-labelledby={titleId}
-      className={`flex h-full flex-col rounded-panel border p-5 shadow-card backdrop-blur-xl transition-colors sm:p-6 ${
+      className={`flex h-full flex-col rounded-none border p-5 transition-colors sm:p-6 ${
         isClosed
           ? 'border-line bg-card/55'
-          : 'border-line bg-card/75 hover:border-white/20'
+          : 'border-line bg-card/75 hover:border-line-strong'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -89,28 +83,28 @@ export function SparkCard({
 
       <h3
         id={titleId}
-        className="mt-3 font-display text-xl leading-snug font-bold text-strong"
+        className="mt-5 font-display text-[1.85rem] leading-[1.06] font-normal break-words text-strong"
       >
         {spark.title}
       </h3>
-      <p className="mt-2 whitespace-pre-line text-sm leading-6 text-body">
+      <p className="mt-3 whitespace-pre-line text-sm leading-6 text-body">
         {spark.description}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-body">
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-line bg-panel/60 px-2.5 py-1 text-xs font-medium text-body">
           <Handshake className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
           {labelForIntent(spark.intent)}
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-body">
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-line bg-panel/60 px-2.5 py-1 text-xs font-medium text-body">
           <UsersRound className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
           {labelForCommunity(spark.community)}
         </span>
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <div className="min-w-0 rounded-card border border-[#FF8A3D]/20 bg-[#FF8A3D]/[0.05] p-3.5">
-          <p className="text-[0.64rem] font-semibold tracking-[0.14em] text-[#FFC59E] uppercase">
+        <div className="min-w-0 rounded-none border border-[#9a5b3f]/20 bg-[#9a5b3f]/[0.05] p-3.5">
+          <p className="text-[0.64rem] font-semibold tracking-[0.14em] text-[#7e432c] uppercase">
             Needed skills
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -124,8 +118,8 @@ export function SparkCard({
           </div>
         </div>
 
-        <div className="min-w-0 rounded-card border border-brand/20 bg-brand/[0.06] p-3.5">
-          <p className="text-[0.64rem] font-semibold tracking-[0.14em] text-[#C9CFFF] uppercase">
+        <div className="min-w-0 rounded-none border border-brand/20 bg-brand/[0.06] p-3.5">
+          <p className="text-[0.64rem] font-semibold tracking-[0.14em] text-[#7e432c] uppercase">
             Offered skills
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -172,7 +166,7 @@ export function SparkCard({
           <div
             role="group"
             aria-label="Confirm closing Spark"
-            className="rounded-card border border-[#FF8A3D]/30 bg-[#FF8A3D]/[0.07] p-4"
+            className="rounded-none border border-[#9a5b3f]/30 bg-[#9a5b3f]/[0.07] p-4"
           >
             <p className="text-sm font-semibold text-strong">
               Close this Spark?

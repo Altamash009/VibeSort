@@ -1,12 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import {
-  Check,
-  LoaderCircle,
-  RotateCcw,
-  Save,
-  UserRound,
-} from 'lucide-react'
+import { Check, LoaderCircle, RotateCcw, Save, UserRound } from 'lucide-react'
 import { AlertBanner } from '../../components/AlertBanner'
 import { Avatar } from '../../components/Avatar'
 import { Button } from '../../components/Button'
@@ -37,10 +31,7 @@ import {
   validateProfileForm,
 } from '../../lib/validation'
 import type { ProfileFormErrors } from '../../lib/validation'
-import type {
-  DemoProfile,
-  ProfileUpdateInput,
-} from '../../types'
+import type { DemoProfile, ProfileUpdateInput } from '../../types'
 
 interface ProfileEditorProps {
   profile: DemoProfile
@@ -74,7 +65,7 @@ function focusFirstError(errors: ProfileFormErrors) {
 
 function counterClasses(length: number, maximum: number): string {
   return `${FIELD_COUNTER_CLASSES} ${
-    length > maximum ? 'text-[#FFC59E]' : ''
+    length > maximum ? 'text-[#7e432c]' : ''
   }`.trim()
 }
 
@@ -167,10 +158,7 @@ export function ProfileEditor({
       onProfileUpdated(response.profile)
     } catch (error) {
       setSaveError(
-        formatApiError(
-          error,
-          'Could not save your profile. Please try again.',
-        ),
+        formatApiError(error, 'Could not save your profile. Please try again.'),
       )
       window.requestAnimationFrame(() => {
         document
@@ -189,8 +177,8 @@ export function ProfileEditor({
       : 'Saved'
   const statusClasses =
     isSaving || isDirty
-      ? 'border-[#FF8A3D]/30 bg-[#FF8A3D]/10 text-[#FFD7BD]'
-      : 'border-accent/25 bg-accent/[0.08] text-[#B9F3FC]'
+      ? 'border-[#9a5b3f]/30 bg-[#9a5b3f]/10 text-[#7e432c]'
+      : 'border-accent/25 bg-accent/[0.08] text-[#7e432c]'
 
   const intentOptions = INTENT_IDS.map((value) => ({
     value,
@@ -216,7 +204,7 @@ export function ProfileEditor({
             size="lg"
           />
           <div className="min-w-0">
-            <p className="text-[0.68rem] font-semibold tracking-[0.18em] text-brand-soft uppercase">
+            <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-accent uppercase">
               Demo identity
             </p>
             <h2 className="mt-1 truncate font-display text-2xl leading-tight font-bold text-strong">
@@ -230,12 +218,12 @@ export function ProfileEditor({
 
         <span
           aria-live="polite"
-          className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.1em] uppercase ${statusClasses}`}
+          className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-none border px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.1em] uppercase ${statusClasses}`}
         >
           <span
             aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              isSaving || isDirty ? 'bg-[#FFC59E]' : 'bg-accent'
+            className={`h-1.5 w-1.5 rounded-none ${
+              isSaving || isDirty ? 'bg-[#7e432c]' : 'bg-accent'
             }`}
           />
           {statusLabel}
@@ -263,11 +251,17 @@ export function ProfileEditor({
       )}
 
       <div className="mt-7 space-y-9">
-        <fieldset disabled={isSaving} className="min-w-0 space-y-5 border-0 p-0">
+        <fieldset
+          disabled={isSaving}
+          className="min-w-0 space-y-5 border-0 p-0"
+        >
           <legend className="sr-only">Basics</legend>
           <div>
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-strong">
-              <UserRound className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
+              <UserRound
+                className="h-[18px] w-[18px] text-accent"
+                aria-hidden="true"
+              />
               Basics
             </h3>
             <p className="mt-1 text-sm leading-6 text-body">
@@ -277,7 +271,10 @@ export function ProfileEditor({
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <label htmlFor="profile-display-name" className={FIELD_LABEL_CLASSES}>
+              <label
+                htmlFor="profile-display-name"
+                className={FIELD_LABEL_CLASSES}
+              >
                 Display name
               </label>
               <span
@@ -302,10 +299,7 @@ export function ProfileEditor({
               aria-describedby={
                 errors.display_name ? 'profile-display-name-error' : undefined
               }
-              className={textInputClasses(
-                Boolean(errors.display_name),
-                'mt-2',
-              )}
+              className={textInputClasses(Boolean(errors.display_name), 'mt-2')}
             />
             <FieldError
               id="profile-display-name-error"
@@ -373,7 +367,7 @@ export function ProfileEditor({
             <FieldError id="profile-goals-error" message={errors.goals} />
           </div>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-card border border-white/12 bg-canvas/40 p-4 transition-colors hover:border-white/25 hover:bg-white/[0.04]">
+          <label className="flex cursor-pointer items-start gap-3 rounded-none border border-line bg-canvas/40 p-4 transition-colors hover:border-line-strong hover:bg-panel/70">
             <input
               type="checkbox"
               name="discoverable"
@@ -385,10 +379,10 @@ export function ProfileEditor({
             />
             <span
               aria-hidden="true"
-              className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas ${
+              className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-none border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas ${
                 values.discoverable
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-white/20 bg-white/[0.03] text-transparent'
+                  ? 'border-brand bg-brand text-accent-fg'
+                  : 'border-line-strong bg-panel/60 text-transparent'
               }`}
             >
               <Check className="h-3 w-3" strokeWidth={3} />

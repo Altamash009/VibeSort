@@ -42,7 +42,9 @@ function CardSkillGroup({
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {visible.length > 0 ? (
-          visible.map((item) => <SkillChip key={item} label={item} tone={tone} />)
+          visible.map((item) => (
+            <SkillChip key={item} label={item} tone={tone} />
+          ))
         ) : (
           <span className="text-xs text-muted">Not listed</span>
         )}
@@ -69,10 +71,10 @@ export function DemoProfileSelector({
     return (
       <div
         role="status"
-        className="rounded-panel border border-line bg-card/70 p-6 text-sm leading-6 text-body"
+        className="rounded-none border border-line bg-card/70 p-6 text-sm leading-6 text-body"
       >
         No demo profiles are available yet. Run{' '}
-        <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-xs text-strong">
+        <code className="rounded-none bg-panel/70 px-1.5 py-0.5 text-xs text-strong">
           uv run flask --app app setup-demo
         </code>{' '}
         in the backend folder, then reload this page.
@@ -98,14 +100,14 @@ export function DemoProfileSelector({
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-card border border-[#FF8A3D]/30 bg-[#FF8A3D]/10 px-4 py-3 text-sm leading-6 text-[#FFD7BD]"
+          className="mb-4 flex items-start gap-2.5 rounded-none border border-[#9a5b3f]/30 bg-[#9a5b3f]/10 px-4 py-3 text-sm leading-6 text-[#7e432c]"
         >
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {profiles.map((profile) => {
           const isActive = profile.id === activeProfileId
           const isSelecting = selectingId === profile.id
@@ -114,7 +116,7 @@ export function DemoProfileSelector({
             <li key={profile.id} className="min-w-0">
               <article
                 aria-label={`${profile.display_name} demo profile`}
-                className={`lift-card flex h-full flex-col rounded-card border p-5 ${
+                className={`lift-card flex h-full flex-col rounded-none border p-5 ${
                   isActive
                     ? 'border-brand/60 bg-brand/[0.08]'
                     : 'border-line bg-card/65'
@@ -132,15 +134,13 @@ export function DemoProfileSelector({
                         {profile.display_name}
                       </h3>
                       <p className="mt-1 truncate text-xs text-muted">
-                        {profile.communities
-                          .map(labelForCommunity)
-                          .join(' · ')}
+                        {profile.communities.map(labelForCommunity).join(' · ')}
                       </p>
                     </div>
                   </div>
 
                   {isActive && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand/40 bg-brand/[0.15] px-2.5 py-1 text-[0.66rem] font-semibold tracking-[0.1em] text-[#E0E4FF] uppercase">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-none border border-brand/40 bg-brand/[0.15] px-2.5 py-1 text-[0.66rem] font-semibold tracking-[0.1em] text-[#7e432c] uppercase">
                       <Check className="h-3 w-3" aria-hidden="true" />
                       Active
                     </span>
@@ -177,7 +177,7 @@ export function DemoProfileSelector({
                   {isActive ? (
                     <div
                       role="status"
-                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 text-sm font-semibold text-[#E0E4FF]"
+                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-none border border-brand/40 bg-brand/10 px-4 text-sm font-semibold text-[#7e432c]"
                     >
                       <Check className="h-4 w-4" aria-hidden="true" />
                       Active demo profile

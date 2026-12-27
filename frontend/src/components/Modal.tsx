@@ -65,7 +65,8 @@ export function Modal({
       const target = initialFocusId
         ? panel.querySelector<HTMLElement>(`#${CSS.escape(initialFocusId)}`)
         : null
-      const firstFocusable = panel.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)
+      const firstFocusable =
+        panel.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)
       ;(target ?? firstFocusable ?? panel).focus()
     })
 
@@ -94,7 +95,10 @@ export function Modal({
       }
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || document.activeElement === panel)
+      ) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -120,7 +124,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1d1512]/65 p-4 sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           handleBackdrop()
@@ -134,7 +138,7 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`relative flex max-h-[calc(100dvh-2rem)] w-full ${SIZE_CLASSES[size]} flex-col rounded-panel border border-line bg-card shadow-card outline-none sm:max-h-[calc(100dvh-3rem)]`}
+        className={`relative flex max-h-[calc(100dvh-2rem)] w-full ${SIZE_CLASSES[size]} flex-col rounded-none border border-line bg-card outline-none sm:max-h-[calc(100dvh-3rem)]`}
       >
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
           <div className="min-w-0">
@@ -145,7 +149,10 @@ export function Modal({
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1.5 text-sm leading-6 text-body">
+              <p
+                id={descriptionId}
+                className="mt-1.5 text-sm leading-6 text-body"
+              >
                 {description}
               </p>
             )}
@@ -155,13 +162,15 @@ export function Modal({
             onClick={handleBackdrop}
             disabled={closeDisabled}
             aria-label="Close dialog"
-            className="-mt-1 -mr-1 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/[0.06] hover:text-strong disabled:cursor-not-allowed disabled:opacity-40"
+            className="-mt-1 -mr-1 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-none text-muted transition-colors hover:bg-panel/70 hover:text-strong disabled:cursor-not-allowed disabled:opacity-40"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="min-h-0 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
+        <div className="min-h-0 overflow-y-auto px-5 py-5 sm:px-6">
+          {children}
+        </div>
 
         {footer && (
           <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-line bg-panel/40 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
@@ -205,7 +214,12 @@ export function ConfirmDialog({
       size="sm"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose} disabled={pending}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClose}
+            disabled={pending}
+          >
             {cancelLabel}
           </Button>
           <Button
@@ -215,7 +229,10 @@ export function ConfirmDialog({
             disabled={pending}
           >
             {pending && (
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle
+                className="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
             )}
             {pending ? 'Working…' : confirmLabel}
           </Button>

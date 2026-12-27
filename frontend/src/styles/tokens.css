@@ -1,43 +1,50 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Core surfaces */
-  --canvas: #060b1a;
-  --panel: #0b1330;
-  --card: #111b3f;
-  --elevated: #1a2554;
+  /* Warm editorial surfaces */
+  --canvas: #f3eee6;
+  --panel: #e9e0d5;
+  --card: #f9f5ef;
+  --elevated: #e2d7ca;
 
-  /* Brand and actions */
-  --brand: #5b6cff;
-  --brand-soft: #7f8cff;
-  --action: #4252e6;
-  --action-hover: #3442cc;
-  --action-active: #2d39b8;
-  --accent: #22d3ee;
+  /* Terracotta / earth accents */
+  --terra: #9a5b3f;
+  --panna: #f3eee6;
+  --ebano: #2b231f;
+  --mocha: #7a5c4c;
+  --sabbia: #d9cfc2;
+  --brand: #9a5b3f;
+  --brand-soft: #7a5c4c;
+  --action: #9a5b3f;
+  --action-hover: #844a32;
+  --action-active: #6d3a26;
+  --accent: #9a5b3f;
+  --accent-fg: #f8f1e8;
 
-  /* Text */
-  --strong: #ffffff;
-  --body: #c8d0e8;
-  --muted: #8a94b8;
+  /* Ink */
+  --strong: #2b231f;
+  --body: #463a33;
+  --muted: #6b5f57;
 
-  /* Lines and effects */
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --shadow-card: 0 24px 60px -28px rgba(2, 6, 23, 0.9), 0 1px 0 0 rgba(255, 255, 255, 0.04) inset;
-  --shadow-action: 0 14px 34px -14px rgba(66, 82, 230, 0.8);
-  --shadow-glow: 0 20px 60px -24px rgba(91, 108, 255, 0.55);
+  /* Lines, no shadows */
+  --line: rgba(43, 35, 31, 0.16);
+  --line-strong: rgba(43, 35, 31, 0.32);
+  --shadow-card: none;
+  --shadow-action: none;
+  --shadow-glow: none;
 
   /* Type */
-  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", system-ui, sans-serif;
-  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display:
+    'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
 
   /* Shape and layout */
-  --radius-chip: 8px;
-  --radius-card: 14px;
-  --radius-panel: 24px;
-  --content-max: 1280px;
-  --header-height: 72px;
+  --radius-chip: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --content-max: 1440px;
+  --header-height: 80px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

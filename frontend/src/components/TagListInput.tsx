@@ -29,9 +29,9 @@ interface TagListInputProps {
 }
 
 const CHIP_CLASSES: Record<TagTone, string> = {
-  offer: 'border-[#5B6CFF]/35 bg-[#5B6CFF]/[0.14] text-[#E0E4FF]',
-  need: 'border-[#FF8A3D]/30 bg-[#FF8A3D]/10 text-[#FFD7BD]',
-  neutral: 'border-white/10 bg-white/[0.05] text-body',
+  offer: 'border-[#9a5b3f]/35 bg-[#9a5b3f]/[0.14] text-[#7e432c]',
+  need: 'border-[#9a5b3f]/30 bg-[#9a5b3f]/10 text-[#7e432c]',
+  neutral: 'border-line bg-panel/70 text-body',
 }
 
 export function TagListInput({
@@ -132,14 +132,11 @@ export function TagListInput({
       </p>
 
       {items.length > 0 && (
-        <ul
-          aria-label={`${label} added`}
-          className="mt-3 flex flex-wrap gap-2"
-        >
+        <ul aria-label={`${label} added`} className="mt-3 flex flex-wrap gap-2">
           {items.map((item, index) => (
             <li key={item} className="min-w-0 max-w-full">
               <span
-                className={`inline-flex max-w-full items-center gap-0.5 rounded-chip border py-0.5 pr-0.5 pl-2.5 text-xs font-medium leading-5 ${CHIP_CLASSES[tone]}`}
+                className={`inline-flex max-w-full items-center gap-0.5 rounded-none border py-0.5 pr-0.5 pl-2.5 text-xs font-medium leading-5 ${CHIP_CLASSES[tone]}`}
               >
                 <span className="min-w-0 break-words">{item}</span>
                 <button
@@ -147,7 +144,7 @@ export function TagListInput({
                   onClick={() => removeItem(index)}
                   disabled={disabled}
                   aria-label={`Remove ${item} from ${label}`}
-                  className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-current opacity-75 transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:bg-white/10 hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none text-current opacity-75 transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:bg-panel hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

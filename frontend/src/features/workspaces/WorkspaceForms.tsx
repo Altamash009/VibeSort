@@ -51,7 +51,7 @@ import type {
 } from '../../types'
 
 function counterClasses(length: number, maximum: number): string {
-  return `${FIELD_COUNTER_CLASSES} ${length > maximum ? 'text-[#FFC59E]' : ''}`.trim()
+  return `${FIELD_COUNTER_CLASSES} ${length > maximum ? 'text-[#7e432c]' : ''}`.trim()
 }
 
 function ServerError({ message }: { message: string | null }) {
@@ -133,7 +133,10 @@ export function CreateWorkspaceModal({
       })
       onCreated(response.workspace)
     } catch (error: unknown) {
-      if (error instanceof ApiRequestError && error.code === 'workspace_exists') {
+      if (
+        error instanceof ApiRequestError &&
+        error.code === 'workspace_exists'
+      ) {
         try {
           const workspaceResponse = await getConversationWorkspace(
             selectedConversation.id,
@@ -144,7 +147,10 @@ export function CreateWorkspaceModal({
         }
       }
       setServerError(
-        formatApiError(error, 'Could not create the workspace. Please try again.'),
+        formatApiError(
+          error,
+          'Could not create the workspace. Please try again.',
+        ),
       )
     } finally {
       setSubmitting(false)
@@ -169,9 +175,17 @@ export function CreateWorkspaceModal({
             >
               Cancel
             </Button>
-            <Button type="submit" form="create-workspace-form" size="sm" disabled={submitting}>
+            <Button
+              type="submit"
+              form="create-workspace-form"
+              size="sm"
+              disabled={submitting}
+            >
               {submitting && (
-                <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <LoaderCircle
+                  className="h-4 w-4 animate-spin"
+                  aria-hidden="true"
+                />
               )}
               {submitting ? 'Creating…' : 'Create workspace'}
             </Button>
@@ -186,27 +200,32 @@ export function CreateWorkspaceModal({
       {conversations.length === 0 ? (
         <div className="space-y-4">
           <AlertBanner tone="info">
-            Workspaces grow out of existing conversations. Start a direct message
-            with someone from Discover first, then return here to create a
-            workspace together.
+            Workspaces grow out of existing conversations. Start a direct
+            message with someone from Discover first, then return here to create
+            a workspace together.
           </AlertBanner>
           <a
             href="#/discover"
             onClick={onClose}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-action px-5 text-sm font-semibold text-white transition-colors hover:bg-action-hover"
+            className="inline-flex min-h-11 items-center gap-2 rounded-none bg-action px-5 text-sm font-semibold text-accent-fg transition-colors hover:bg-action-hover"
           >
             Go to Discover
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       ) : (
-        <form id="create-workspace-form" onSubmit={handleSubmit} noValidate className="space-y-5">
+        <form
+          id="create-workspace-form"
+          onSubmit={handleSubmit}
+          noValidate
+          className="space-y-5"
+        >
           <ServerError message={serverError} />
           {existingWorkspaceId && (
             <a
               href={`#/workspaces/${existingWorkspaceId}`}
               onClick={onClose}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 text-sm font-semibold text-[#B9F3FC] transition-colors hover:bg-accent/15"
+              className="inline-flex min-h-11 items-center gap-2 rounded-none border border-accent/30 bg-accent/10 px-4 text-sm font-semibold text-[#7e432c] transition-colors hover:bg-accent/15"
             >
               <FolderKanban className="h-4 w-4" aria-hidden="true" />
               Open existing workspace
@@ -214,7 +233,7 @@ export function CreateWorkspaceModal({
           )}
 
           {lockConversation && selectedConversation ? (
-            <div className="rounded-card border border-line bg-panel/60 px-4 py-3">
+            <div className="rounded-none border border-line bg-panel/60 px-4 py-3">
               <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
                 Conversation
               </p>
@@ -239,7 +258,10 @@ export function CreateWorkspaceModal({
             </div>
           ) : (
             <div>
-              <label htmlFor="workspace-create-conversation" className={FIELD_LABEL_CLASSES}>
+              <label
+                htmlFor="workspace-create-conversation"
+                className={FIELD_LABEL_CLASSES}
+              >
                 Conversation
               </label>
               <select
@@ -259,12 +281,17 @@ export function CreateWorkspaceModal({
                   })
                 }}
                 aria-invalid={Boolean(errors.conversation)}
-                aria-describedby={errors.conversation ? 'workspace-create-conversation-error' : undefined}
+                aria-describedby={
+                  errors.conversation
+                    ? 'workspace-create-conversation-error'
+                    : undefined
+                }
                 className={selectClasses(Boolean(errors.conversation))}
               >
                 {conversations.map((conversation) => (
                   <option key={conversation.id} value={conversation.id}>
-                    {conversation.other_participant?.display_name ?? 'Unknown participant'}
+                    {conversation.other_participant?.display_name ??
+                      'Unknown participant'}
                   </option>
                 ))}
               </select>
@@ -283,10 +310,18 @@ export function CreateWorkspaceModal({
 
           <div>
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="workspace-create-name" className={FIELD_LABEL_CLASSES}>
+              <label
+                htmlFor="workspace-create-name"
+                className={FIELD_LABEL_CLASSES}
+              >
                 Workspace name
               </label>
-              <span className={counterClasses(name.trim().length, WORKSPACE_LIMITS.name)}>
+              <span
+                className={counterClasses(
+                  name.trim().length,
+                  WORKSPACE_LIMITS.name,
+                )}
+              >
                 {name.trim().length}/{WORKSPACE_LIMITS.name}
               </span>
             </div>
@@ -310,18 +345,32 @@ export function CreateWorkspaceModal({
               placeholder="e.g. VibeSort launch squad"
               autoComplete="off"
               aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? 'workspace-create-name-error' : undefined}
+              aria-describedby={
+                errors.name ? 'workspace-create-name-error' : undefined
+              }
               className={textInputClasses(Boolean(errors.name), 'mt-2')}
             />
-            <FieldError id="workspace-create-name-error" message={errors.name} />
+            <FieldError
+              id="workspace-create-name-error"
+              message={errors.name}
+            />
           </div>
 
           <div>
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="workspace-create-description" className={FIELD_LABEL_CLASSES}>
-                Description <span className="font-normal text-muted">(optional)</span>
+              <label
+                htmlFor="workspace-create-description"
+                className={FIELD_LABEL_CLASSES}
+              >
+                Description{' '}
+                <span className="font-normal text-muted">(optional)</span>
               </label>
-              <span className={counterClasses(description.trim().length, WORKSPACE_LIMITS.description)}>
+              <span
+                className={counterClasses(
+                  description.trim().length,
+                  WORKSPACE_LIMITS.description,
+                )}
+              >
                 {description.trim().length}/{WORKSPACE_LIMITS.description}
               </span>
             </div>
@@ -344,8 +393,15 @@ export function CreateWorkspaceModal({
               }}
               placeholder="What are you building together?"
               aria-invalid={Boolean(errors.description)}
-              aria-describedby={errors.description ? 'workspace-create-description-error' : undefined}
-              className={textAreaClasses(Boolean(errors.description), 'mt-2 min-h-24')}
+              aria-describedby={
+                errors.description
+                  ? 'workspace-create-description-error'
+                  : undefined
+              }
+              className={textAreaClasses(
+                Boolean(errors.description),
+                'mt-2 min-h-24',
+              )}
             />
             <FieldError
               id="workspace-create-description-error"
@@ -355,10 +411,19 @@ export function CreateWorkspaceModal({
 
           <div>
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="workspace-create-objective" className={FIELD_LABEL_CLASSES}>
-                Shared objective <span className="font-normal text-muted">(optional)</span>
+              <label
+                htmlFor="workspace-create-objective"
+                className={FIELD_LABEL_CLASSES}
+              >
+                Shared objective{' '}
+                <span className="font-normal text-muted">(optional)</span>
               </label>
-              <span className={counterClasses(objective.trim().length, WORKSPACE_LIMITS.objective)}>
+              <span
+                className={counterClasses(
+                  objective.trim().length,
+                  WORKSPACE_LIMITS.objective,
+                )}
+              >
                 {objective.trim().length}/{WORKSPACE_LIMITS.objective}
               </span>
             </div>
@@ -381,8 +446,15 @@ export function CreateWorkspaceModal({
               }}
               placeholder="e.g. Ship a working prototype by the end of the month."
               aria-invalid={Boolean(errors.objective)}
-              aria-describedby={errors.objective ? 'workspace-create-objective-error' : undefined}
-              className={textAreaClasses(Boolean(errors.objective), 'mt-2 min-h-24')}
+              aria-describedby={
+                errors.objective
+                  ? 'workspace-create-objective-error'
+                  : undefined
+              }
+              className={textAreaClasses(
+                Boolean(errors.objective),
+                'mt-2 min-h-24',
+              )}
             />
             <FieldError
               id="workspace-create-objective-error"
@@ -446,7 +518,10 @@ export function WorkspaceSettingsModal({
       onSaved(response.workspace)
     } catch (error: unknown) {
       setServerError(
-        formatApiError(error, 'Could not save workspace details. Please try again.'),
+        formatApiError(
+          error,
+          'Could not save workspace details. Please try again.',
+        ),
       )
     } finally {
       setSubmitting(false)
@@ -462,26 +537,52 @@ export function WorkspaceSettingsModal({
       initialFocusId="workspace-edit-name"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClose}
+            disabled={submitting}
+          >
             Cancel
           </Button>
-          <Button type="submit" form="edit-workspace-form" size="sm" disabled={submitting}>
+          <Button
+            type="submit"
+            form="edit-workspace-form"
+            size="sm"
+            disabled={submitting}
+          >
             {submitting && (
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle
+                className="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
             )}
             {submitting ? 'Saving…' : 'Save changes'}
           </Button>
         </>
       }
     >
-      <form id="edit-workspace-form" onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form
+        id="edit-workspace-form"
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-5"
+      >
         <ServerError message={serverError} />
         <div>
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="workspace-edit-name" className={FIELD_LABEL_CLASSES}>
+            <label
+              htmlFor="workspace-edit-name"
+              className={FIELD_LABEL_CLASSES}
+            >
               Workspace name
             </label>
-            <span className={counterClasses(name.trim().length, WORKSPACE_LIMITS.name)}>
+            <span
+              className={counterClasses(
+                name.trim().length,
+                WORKSPACE_LIMITS.name,
+              )}
+            >
               {name.trim().length}/{WORKSPACE_LIMITS.name}
             </span>
           </div>
@@ -502,17 +603,27 @@ export function WorkspaceSettingsModal({
               })
             }}
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'workspace-edit-name-error' : undefined}
+            aria-describedby={
+              errors.name ? 'workspace-edit-name-error' : undefined
+            }
             className={textInputClasses(Boolean(errors.name), 'mt-2')}
           />
           <FieldError id="workspace-edit-name-error" message={errors.name} />
         </div>
         <div>
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="workspace-edit-description" className={FIELD_LABEL_CLASSES}>
+            <label
+              htmlFor="workspace-edit-description"
+              className={FIELD_LABEL_CLASSES}
+            >
               Description
             </label>
-            <span className={counterClasses(description.trim().length, WORKSPACE_LIMITS.description)}>
+            <span
+              className={counterClasses(
+                description.trim().length,
+                WORKSPACE_LIMITS.description,
+              )}
+            >
               {description.trim().length}/{WORKSPACE_LIMITS.description}
             </span>
           </div>
@@ -534,8 +645,15 @@ export function WorkspaceSettingsModal({
             }}
             placeholder="What are you building together?"
             aria-invalid={Boolean(errors.description)}
-            aria-describedby={errors.description ? 'workspace-edit-description-error' : undefined}
-            className={textAreaClasses(Boolean(errors.description), 'mt-2 min-h-24')}
+            aria-describedby={
+              errors.description
+                ? 'workspace-edit-description-error'
+                : undefined
+            }
+            className={textAreaClasses(
+              Boolean(errors.description),
+              'mt-2 min-h-24',
+            )}
           />
           <FieldError
             id="workspace-edit-description-error"
@@ -544,10 +662,18 @@ export function WorkspaceSettingsModal({
         </div>
         <div>
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="workspace-edit-objective" className={FIELD_LABEL_CLASSES}>
+            <label
+              htmlFor="workspace-edit-objective"
+              className={FIELD_LABEL_CLASSES}
+            >
               Shared objective
             </label>
-            <span className={counterClasses(objective.trim().length, WORKSPACE_LIMITS.objective)}>
+            <span
+              className={counterClasses(
+                objective.trim().length,
+                WORKSPACE_LIMITS.objective,
+              )}
+            >
               {objective.trim().length}/{WORKSPACE_LIMITS.objective}
             </span>
           </div>
@@ -569,8 +695,13 @@ export function WorkspaceSettingsModal({
             }}
             placeholder="What does success look like for this collaboration?"
             aria-invalid={Boolean(errors.objective)}
-            aria-describedby={errors.objective ? 'workspace-edit-objective-error' : undefined}
-            className={textAreaClasses(Boolean(errors.objective), 'mt-2 min-h-24')}
+            aria-describedby={
+              errors.objective ? 'workspace-edit-objective-error' : undefined
+            }
+            className={textAreaClasses(
+              Boolean(errors.objective),
+              'mt-2 min-h-24',
+            )}
           />
           <FieldError
             id="workspace-edit-objective-error"
@@ -668,26 +799,49 @@ export function TaskEditorModal({
       initialFocusId="task-title"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClose}
+            disabled={submitting}
+          >
             Cancel
           </Button>
-          <Button type="submit" form="task-editor-form" size="sm" disabled={submitting}>
+          <Button
+            type="submit"
+            form="task-editor-form"
+            size="sm"
+            disabled={submitting}
+          >
             {submitting && (
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle
+                className="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
             )}
             {submitting ? 'Saving…' : isEditing ? 'Save task' : 'Add task'}
           </Button>
         </>
       }
     >
-      <form id="task-editor-form" onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form
+        id="task-editor-form"
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-5"
+      >
         <ServerError message={serverError} />
         <div>
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="task-title" className={FIELD_LABEL_CLASSES}>
               Title
             </label>
-            <span className={counterClasses(title.trim().length, WORKSPACE_LIMITS.taskTitle)}>
+            <span
+              className={counterClasses(
+                title.trim().length,
+                WORKSPACE_LIMITS.taskTitle,
+              )}
+            >
               {title.trim().length}/{WORKSPACE_LIMITS.taskTitle}
             </span>
           </div>
@@ -719,9 +873,15 @@ export function TaskEditorModal({
         <div>
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="task-description" className={FIELD_LABEL_CLASSES}>
-              Description <span className="font-normal text-muted">(optional)</span>
+              Description{' '}
+              <span className="font-normal text-muted">(optional)</span>
             </label>
-            <span className={counterClasses(description.trim().length, WORKSPACE_LIMITS.taskDescription)}>
+            <span
+              className={counterClasses(
+                description.trim().length,
+                WORKSPACE_LIMITS.taskDescription,
+              )}
+            >
               {description.trim().length}/{WORKSPACE_LIMITS.taskDescription}
             </span>
           </div>
@@ -743,10 +903,18 @@ export function TaskEditorModal({
             }}
             placeholder="Add context, links, or acceptance criteria."
             aria-invalid={Boolean(errors.description)}
-            aria-describedby={errors.description ? 'task-description-error' : undefined}
-            className={textAreaClasses(Boolean(errors.description), 'mt-2 min-h-28')}
+            aria-describedby={
+              errors.description ? 'task-description-error' : undefined
+            }
+            className={textAreaClasses(
+              Boolean(errors.description),
+              'mt-2 min-h-28',
+            )}
           />
-          <FieldError id="task-description-error" message={errors.description} />
+          <FieldError
+            id="task-description-error"
+            message={errors.description}
+          />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -757,7 +925,9 @@ export function TaskEditorModal({
             <select
               id="task-status"
               value={status}
-              onChange={(event) => setStatus(event.target.value as WorkspaceTaskStatus)}
+              onChange={(event) =>
+                setStatus(event.target.value as WorkspaceTaskStatus)
+              }
               className={selectClasses(false, 'mt-2')}
             >
               {WORKSPACE_TASK_STATUSES.map((value) => (
@@ -774,7 +944,9 @@ export function TaskEditorModal({
             <select
               id="task-priority"
               value={priority}
-              onChange={(event) => setPriority(event.target.value as WorkspaceTaskPriority)}
+              onChange={(event) =>
+                setPriority(event.target.value as WorkspaceTaskPriority)
+              }
               className={selectClasses(false, 'mt-2')}
             >
               {WORKSPACE_TASK_PRIORITIES.map((value) => (
@@ -805,7 +977,10 @@ export function TaskEditorModal({
             ))}
           </select>
           <p className={FIELD_HINT_CLASSES}>
-            <UsersRound className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+            <UsersRound
+              className="mr-1 inline h-3.5 w-3.5"
+              aria-hidden="true"
+            />
             Only workspace members can be assigned.
           </p>
         </div>
@@ -854,7 +1029,9 @@ export function NoteEditorModal({
         : await createWorkspaceNote(workspaceId, { content: cleaned })
       onSaved(response.note)
     } catch (caught: unknown) {
-      setServerError(formatApiError(caught, 'Could not save the note. Please try again.'))
+      setServerError(
+        formatApiError(caught, 'Could not save the note. Please try again.'),
+      )
     } finally {
       setSubmitting(false)
     }
@@ -869,26 +1046,49 @@ export function NoteEditorModal({
       initialFocusId="note-content"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClose}
+            disabled={submitting}
+          >
             Cancel
           </Button>
-          <Button type="submit" form="note-editor-form" size="sm" disabled={submitting}>
+          <Button
+            type="submit"
+            form="note-editor-form"
+            size="sm"
+            disabled={submitting}
+          >
             {submitting && (
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle
+                className="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
             )}
             {submitting ? 'Saving…' : isEditing ? 'Save note' : 'Add note'}
           </Button>
         </>
       }
     >
-      <form id="note-editor-form" onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form
+        id="note-editor-form"
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-4"
+      >
         <ServerError message={serverError} />
         <div>
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="note-content" className={FIELD_LABEL_CLASSES}>
               Note
             </label>
-            <span className={counterClasses(content.trim().length, WORKSPACE_LIMITS.note)}>
+            <span
+              className={counterClasses(
+                content.trim().length,
+                WORKSPACE_LIMITS.note,
+              )}
+            >
               {content.trim().length}/{WORKSPACE_LIMITS.note}
             </span>
           </div>
@@ -946,7 +1146,8 @@ export function ResourceEditorModal({
     if (!cleanedUrl) {
       nextErrors.url = 'Resource URL is required.'
     } else if (!isValidResourceUrl(cleanedUrl)) {
-      nextErrors.url = 'Enter a valid http:// or https:// link without spaces or credentials.'
+      nextErrors.url =
+        'Enter a valid http:// or https:// link without spaces or credentials.'
     }
     if (cleanedDescription.length > WORKSPACE_LIMITS.resourceDescription) {
       nextErrors.description = `Keep the description to ${WORKSPACE_LIMITS.resourceDescription} characters or fewer.`
@@ -982,19 +1183,37 @@ export function ResourceEditorModal({
       initialFocusId="resource-title"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClose}
+            disabled={submitting}
+          >
             Cancel
           </Button>
-          <Button type="submit" form="resource-editor-form" size="sm" disabled={submitting}>
+          <Button
+            type="submit"
+            form="resource-editor-form"
+            size="sm"
+            disabled={submitting}
+          >
             {submitting && (
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle
+                className="h-4 w-4 animate-spin"
+                aria-hidden="true"
+              />
             )}
             {submitting ? 'Adding…' : 'Add resource'}
           </Button>
         </>
       }
     >
-      <form id="resource-editor-form" onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form
+        id="resource-editor-form"
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-5"
+      >
         <ServerError message={serverError} />
         <div>
           <label htmlFor="resource-title" className={FIELD_LABEL_CLASSES}>
@@ -1049,23 +1268,35 @@ export function ResourceEditorModal({
             placeholder="https://example.com/brief"
             autoComplete="url"
             aria-invalid={Boolean(errors.url)}
-            aria-describedby={errors.url ? 'resource-url-error' : 'resource-url-hint'}
+            aria-describedby={
+              errors.url ? 'resource-url-error' : 'resource-url-hint'
+            }
             className={textInputClasses(Boolean(errors.url), 'mt-2')}
           />
           <FieldError id="resource-url-error" message={errors.url} />
           {!errors.url && (
             <p id="resource-url-hint" className={FIELD_HINT_CLASSES}>
-              Only http and https links are accepted. File uploads are not supported.
+              Only http and https links are accepted. File uploads are not
+              supported.
             </p>
           )}
         </div>
 
         <div>
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="resource-description" className={FIELD_LABEL_CLASSES}>
-              Description <span className="font-normal text-muted">(optional)</span>
+            <label
+              htmlFor="resource-description"
+              className={FIELD_LABEL_CLASSES}
+            >
+              Description{' '}
+              <span className="font-normal text-muted">(optional)</span>
             </label>
-            <span className={counterClasses(description.trim().length, WORKSPACE_LIMITS.resourceDescription)}>
+            <span
+              className={counterClasses(
+                description.trim().length,
+                WORKSPACE_LIMITS.resourceDescription,
+              )}
+            >
               {description.trim().length}/{WORKSPACE_LIMITS.resourceDescription}
             </span>
           </div>
@@ -1087,8 +1318,13 @@ export function ResourceEditorModal({
             }}
             placeholder="Why is this link useful for the workspace?"
             aria-invalid={Boolean(errors.description)}
-            aria-describedby={errors.description ? 'resource-description-error' : undefined}
-            className={textAreaClasses(Boolean(errors.description), 'mt-2 min-h-24')}
+            aria-describedby={
+              errors.description ? 'resource-description-error' : undefined
+            }
+            className={textAreaClasses(
+              Boolean(errors.description),
+              'mt-2 min-h-24',
+            )}
           />
           <FieldError
             id="resource-description-error"
@@ -1099,4 +1335,3 @@ export function ResourceEditorModal({
     </Modal>
   )
 }
-

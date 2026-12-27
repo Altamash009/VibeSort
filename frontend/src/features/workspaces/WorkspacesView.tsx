@@ -13,15 +13,18 @@ interface WorkspaceLocation {
 }
 
 function parseWorkspaceLocation(hash: string): WorkspaceLocation {
-  const match = /^#\/workspaces(?:\/([a-zA-Z0-9_-]+))?\/?(?:\?([^#]*))?$/.exec(hash)
+  const match = /^#\/workspaces(?:\/([a-zA-Z0-9_-]+))?\/?(?:\?([^#]*))?$/.exec(
+    hash,
+  )
   if (!match) {
     return { workspaceId: null, tab: 'overview' }
   }
-  const workspaceId = match[1] ?? null
+  const params = new URLSearchParams(match[2] ?? '')
+  const workspaceId =
+    match[1] ?? params.get('ws') ?? null
   if (!workspaceId) {
     return { workspaceId: null, tab: 'overview' }
   }
-  const params = new URLSearchParams(match[2] ?? '')
   const requested = params.get('tab') ?? 'overview'
   const tab = (WORKSPACE_TABS as readonly string[]).includes(requested)
     ? (requested as WorkspaceTab)
@@ -66,14 +69,14 @@ function useWorkspaceLocation() {
 function WorkspacesSignedOut() {
   return (
     <section className="rise-in mx-auto max-w-2xl py-4 sm:py-8">
-      <div className="rounded-panel border border-line bg-card/70 p-6 shadow-card backdrop-blur-xl sm:p-10">
-        <span className="flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-brand-soft">
+      <div className="rounded-none border border-line bg-card/70 p-6 sm:p-10">
+        <span className="flex h-12 w-12 items-center justify-center rounded-none border border-line bg-panel/70 text-brand-soft">
           <FolderKanban className="h-6 w-6" aria-hidden="true" />
         </span>
-        <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+        <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.22em] text-accent uppercase">
           Collaboration Workspaces
         </p>
-        <h1 className="mt-3 font-display text-3xl leading-tight font-bold text-strong sm:text-4xl">
+        <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,3.6rem)] leading-[0.98] font-normal tracking-[-0.025em] text-strong">
           Choose a demo profile to collaborate.
         </h1>
         <p className="mt-4 text-base leading-7 text-body">

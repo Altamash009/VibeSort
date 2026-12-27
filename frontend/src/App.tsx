@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import {
-  AlertCircle,
-  LoaderCircle,
-  RefreshCw,
-} from 'lucide-react'
+import { AlertCircle, LoaderCircle, RefreshCw } from 'lucide-react'
 import {
   clearDemoSession,
   formatApiError,
-  getHealth,
   getProfiles,
   getSession,
   getUnreadSummary,
@@ -25,7 +20,7 @@ import { ProfileView } from './features/profiles/ProfileView'
 import { MySparksView } from './features/sparks/MySparksView'
 import { WorkspacesView } from './features/workspaces/WorkspacesView'
 import { useHashRoute } from './hooks/useHashRoute'
-import type { DemoProfile, HealthResponse, SessionResponse } from './types'
+import type { DemoProfile, SessionResponse } from './types'
 
 type FoundationState =
   | { status: 'loading' }
@@ -34,29 +29,25 @@ type FoundationState =
       status: 'ready'
       session: SessionResponse
       profiles: DemoProfile[]
-      health: HealthResponse
     }
-
-
 
 function LoadingScreen() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
-      <div className="app-backdrop" aria-hidden="true" />
-      <div className="relative z-10 flex flex-col items-center text-center">
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-6">
+      <div className="flex flex-col items-center text-center">
         <BrandMark />
         <div
           role="status"
           aria-live="polite"
-          className="mt-8 flex items-center gap-3 text-sm text-body"
+          className="mt-10 flex items-center gap-3 text-[0.66rem] font-semibold tracking-[0.18em] text-body uppercase"
         >
           <LoaderCircle
-            className="h-5 w-5 animate-spin text-accent"
+            className="h-4 w-4 animate-spin text-accent"
             aria-hidden="true"
           />
-          Connecting to your workspace…
+          Connecting to your workspace
         </div>
-        <p className="mt-2 text-xs text-muted">
+        <p className="mt-3 text-xs text-muted">
           Checking the demo session and seeded SQLite data.
         </p>
       </div>
@@ -72,32 +63,29 @@ function ErrorScreen({
   onRetry: () => void
 }) {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 sm:px-6">
-      <div className="app-backdrop" aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-xl rounded-panel border border-line bg-card/80 p-6 shadow-card backdrop-blur-xl sm:p-9">
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-5 py-16">
+      <div className="w-full max-w-xl border border-line-strong bg-card p-7 sm:p-10">
         <BrandMark />
 
-        <span className="mt-8 flex h-12 w-12 items-center justify-center rounded-card border border-[#FF8A3D]/30 bg-[#FF8A3D]/10 text-[#FFC59E]">
-          <AlertCircle className="h-6 w-6" aria-hidden="true" />
-        </span>
-        <p className="mt-6 text-[0.68rem] font-semibold tracking-[0.2em] text-[#FFC59E] uppercase">
+        <p className="mt-10 flex items-center gap-2 text-[0.66rem] font-semibold tracking-[0.2em] text-accent uppercase">
+          <AlertCircle className="h-4 w-4" aria-hidden="true" />
           Connection problem
         </p>
-        <h1 className="mt-2 font-display text-3xl leading-tight font-bold text-strong">
+        <h1 className="mt-3 font-display text-4xl leading-[0.95] font-normal tracking-[-0.02em] text-strong sm:text-5xl">
           We couldn&apos;t load the workspace.
         </h1>
-        <p className="mt-3 text-sm leading-6 text-body">{message}</p>
+        <p className="mt-4 text-sm leading-6 text-body">{message}</p>
 
-        <div className="mt-6 rounded-card border border-line bg-panel/70 p-4 sm:p-5">
+        <div className="mt-7 border border-line bg-panel p-4 sm:p-5">
           <p className="text-sm font-medium text-strong">
             Check that the backend is running:
           </p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 space-y-4">
             <div>
               <p className="text-xs font-medium text-muted">
                 1. Seed the local database
               </p>
-              <pre className="mt-1.5 overflow-x-auto rounded-lg border border-line bg-canvas/70 px-3 py-2 text-xs leading-5 text-body">
+              <pre className="mt-1.5 overflow-x-auto border border-line bg-canvas px-3 py-2 font-mono text-xs leading-5 text-body">
                 <code>uv run flask --app app setup-demo</code>
               </pre>
             </div>
@@ -105,21 +93,21 @@ function ErrorScreen({
               <p className="text-xs font-medium text-muted">
                 2. Start the API on port 5000
               </p>
-              <pre className="mt-1.5 overflow-x-auto rounded-lg border border-line bg-canvas/70 px-3 py-2 text-xs leading-5 text-body">
+              <pre className="mt-1.5 overflow-x-auto border border-line bg-canvas px-3 py-2 font-mono text-xs leading-5 text-body">
                 <code>uv run flask --app app run --debug --port 5000</code>
               </pre>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted">
+          <p className="mt-4 text-xs leading-5 text-muted">
             Run these from the{' '}
-            <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-body">
+            <code className="bg-elevated px-1.5 py-0.5 text-xs text-strong">
               backend/
             </code>{' '}
             folder, keep the Vite dev server running, then try again.
           </p>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-7">
           <Button onClick={onRetry}>
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             Try again
@@ -143,14 +131,13 @@ export default function App() {
   useEffect(() => {
     let cancelled = false
 
-    Promise.all([getSession(), getProfiles(), getHealth()])
-      .then(([session, profilesResponse, health]) => {
+    Promise.all([getSession(), getProfiles()])
+      .then(([session, profilesResponse]) => {
         if (!cancelled) {
           setState({
             status: 'ready',
             session,
             profiles: profilesResponse.profiles,
-            health,
           })
         }
       })
@@ -266,16 +253,6 @@ export default function App() {
     })
   }
 
-  const handleRefreshHealth = () => {
-    getHealth()
-      .then((health) => {
-        setState((previous) =>
-          previous.status === 'ready' ? { ...previous, health } : previous,
-        )
-      })
-      .catch(() => undefined)
-  }
-
   const handleSignOut = async () => {
     setSigningOut(true)
     setActionError(null)
@@ -290,7 +267,10 @@ export default function App() {
       window.location.hash = '#/'
     } catch (error) {
       setActionError(
-        formatApiError(error, 'Could not clear the demo session. Please try again.'),
+        formatApiError(
+          error,
+          'Could not clear the demo session. Please try again.',
+        ),
       )
     } finally {
       setSigningOut(false)
@@ -313,7 +293,7 @@ export default function App() {
     )
   }
 
-  const { session, profiles, health } = state
+  const { session, profiles } = state
   let content: ReactNode
 
   if (route === 'overview') {
@@ -321,7 +301,6 @@ export default function App() {
       <Overview
         session={session}
         profiles={profiles}
-        health={health}
         selectingId={selectingId}
         selectorOpen={selectorOpen}
         actionError={actionError}
@@ -343,10 +322,7 @@ export default function App() {
     )
   } else if (route === 'my-sparks') {
     content = (
-      <MySparksView
-        session={session}
-        onSparksChanged={handleRefreshHealth}
-      />
+      <MySparksView session={session} onSparksChanged={() => undefined} />
     )
   } else if (route === 'discover') {
     content = <DiscoverView session={session} />
@@ -354,10 +330,10 @@ export default function App() {
     content = (
       <ConnectionsView
         onSelectConversation={(convId) => {
-          window.location.hash = `#/messages?conv=${convId}`
+          window.location.hash = `#/messages/${convId}`
         }}
         onOpenWorkspace={(wsId) => {
-          window.location.hash = `#/workspaces?ws=${wsId}`
+          window.location.hash = `#/workspaces/${wsId}`
         }}
       />
     )

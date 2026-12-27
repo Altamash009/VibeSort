@@ -32,10 +32,7 @@ import {
   SPARK_LIMITS,
   validateSparkForm,
 } from '../../lib/validation'
-import type {
-  SparkFormErrors,
-  SparkFormValues,
-} from '../../lib/validation'
+import type { SparkFormErrors, SparkFormValues } from '../../lib/validation'
 import type { DemoProfile, Spark, SparkCreateInput } from '../../types'
 import { SparkStatusBadge } from './SparkStatusBadge'
 
@@ -59,9 +56,9 @@ const FIELD_IDS: Record<keyof SparkFormValues, string> = {
 }
 
 function focusFirstError(errors: SparkFormErrors) {
-  const field = Object.keys(errors).find(
-    (key) => key in FIELD_IDS,
-  ) as keyof SparkFormValues | undefined
+  const field = Object.keys(errors).find((key) => key in FIELD_IDS) as
+    | keyof SparkFormValues
+    | undefined
   const id = field ? FIELD_IDS[field] : undefined
   if (!id) {
     return
@@ -76,7 +73,7 @@ function focusFirstError(errors: SparkFormErrors) {
 
 function counterClasses(length: number, maximum: number): string {
   return `${FIELD_COUNTER_CLASSES} ${
-    length > maximum ? 'text-[#FFC59E]' : ''
+    length > maximum ? 'text-[#7e432c]' : ''
   }`.trim()
 }
 
@@ -183,7 +180,12 @@ export function SparkEditor(props: SparkEditorProps) {
       : editingSpark?.status === 'published'
         ? 'Changes to a published Spark are visible immediately. Keep the ask clear and publish-ready.'
         : 'Update your draft. It stays private until you choose to publish it from My Sparks.'
-  const submitLabel = mode === 'create' ? 'Save draft' : isEditingPublished ? 'Save changes' : 'Save draft'
+  const submitLabel =
+    mode === 'create'
+      ? 'Save draft'
+      : isEditingPublished
+        ? 'Save changes'
+        : 'Save draft'
 
   return (
     <form
@@ -195,7 +197,7 @@ export function SparkEditor(props: SparkEditorProps) {
     >
       <div className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+          <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-accent uppercase">
             {mode === 'create' ? 'New Spark' : 'Edit Spark'}
           </p>
           <h2
@@ -223,7 +225,10 @@ export function SparkEditor(props: SparkEditorProps) {
         </AlertBanner>
       )}
 
-      <fieldset disabled={isSubmitting} className="mt-6 min-w-0 space-y-5 border-0 p-0">
+      <fieldset
+        disabled={isSubmitting}
+        className="mt-6 min-w-0 space-y-5 border-0 p-0"
+      >
         <legend className="sr-only">Spark details</legend>
 
         <div>
@@ -231,9 +236,7 @@ export function SparkEditor(props: SparkEditorProps) {
             <label htmlFor="spark-title" className={FIELD_LABEL_CLASSES}>
               Title
             </label>
-            <span
-              className={counterClasses(titleLength, SPARK_LIMITS.title)}
-            >
+            <span className={counterClasses(titleLength, SPARK_LIMITS.title)}>
               {titleLength} / {SPARK_LIMITS.title}
             </span>
           </div>
@@ -283,9 +286,7 @@ export function SparkEditor(props: SparkEditorProps) {
             name="description"
             rows={6}
             value={values.description}
-            onChange={(event) =>
-              updateField('description', event.target.value)
-            }
+            onChange={(event) => updateField('description', event.target.value)}
             placeholder="Describe the goal, the context, and what a good collaboration could look like."
             aria-invalid={Boolean(errors.description)}
             aria-describedby={
@@ -352,9 +353,7 @@ export function SparkEditor(props: SparkEditorProps) {
                 onChange={(event) =>
                   updateField(
                     'intent',
-                    isIntentId(event.target.value)
-                      ? event.target.value
-                      : '',
+                    isIntentId(event.target.value) ? event.target.value : '',
                   )
                 }
                 aria-invalid={Boolean(errors.intent)}
@@ -397,9 +396,7 @@ export function SparkEditor(props: SparkEditorProps) {
                 onChange={(event) =>
                   updateField(
                     'community',
-                    isCommunityId(event.target.value)
-                      ? event.target.value
-                      : '',
+                    isCommunityId(event.target.value) ? event.target.value : '',
                   )
                 }
                 aria-invalid={Boolean(errors.community)}

@@ -11,19 +11,19 @@ export const SPARK_STATUS_META: Record<SparkStatus, SparkStatusMeta> = {
   draft: {
     label: 'Draft',
     description: 'Only you can see drafts. Publish when your ask is ready.',
-    badgeClasses: 'border-white/15 bg-white/[0.06] text-body',
-    dotClasses: 'bg-[#C8D0E8]',
+    badgeClasses: 'border-line bg-panel/70 text-body',
+    dotClasses: 'bg-[#6b5f57]',
   },
   published: {
     label: 'Published',
     description: 'Visible to others in published Sparks.',
-    badgeClasses: 'border-accent/30 bg-accent/[0.09] text-[#B9F3FC]',
+    badgeClasses: 'border-accent/30 bg-accent/[0.09] text-[#7e432c]',
     dotClasses: 'bg-accent',
   },
   closed: {
     label: 'Closed',
     description: 'No longer active or visible in published Sparks.',
-    badgeClasses: 'border-white/10 bg-white/[0.035] text-muted',
+    badgeClasses: 'border-line bg-panel/70 text-muted',
     dotClasses: 'bg-muted',
   },
 }

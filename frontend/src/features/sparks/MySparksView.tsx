@@ -15,10 +15,7 @@ import {
 import { AlertBanner } from '../../components/AlertBanner'
 import { Button } from '../../components/Button'
 import { buttonClasses } from '../../lib/buttonStyles'
-import {
-  SPARK_FILTERS,
-  SPARK_STATUS_META,
-} from '../../lib/spark'
+import { SPARK_FILTERS, SPARK_STATUS_META } from '../../lib/spark'
 import type { SparkFilter } from '../../lib/spark'
 import type {
   DemoProfile,
@@ -39,9 +36,7 @@ type LoadState =
   | { status: 'error'; message: string }
   | { status: 'ready'; sparks: Spark[] }
 
-type EditorState =
-  | { mode: 'create' }
-  | { mode: 'edit'; spark: Spark }
+type EditorState = { mode: 'create' } | { mode: 'edit'; spark: Spark }
 
 type PendingAction = {
   id: string
@@ -80,14 +75,14 @@ function scrollToFeedback() {
 function MySparksSignedOut() {
   return (
     <section className="rise-in mx-auto max-w-2xl py-4 sm:py-8">
-      <div className="rounded-panel border border-line bg-card/70 p-6 shadow-card backdrop-blur-xl sm:p-10">
-        <span className="flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-brand-soft">
+      <div className="rounded-none border border-line bg-card/70 p-6 sm:p-10">
+        <span className="flex h-12 w-12 items-center justify-center rounded-none border border-line bg-panel/70 text-brand-soft">
           <Sparkles className="h-6 w-6" aria-hidden="true" />
         </span>
-        <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+        <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.22em] text-accent uppercase">
           My Sparks
         </p>
-        <h1 className="mt-3 font-display text-3xl leading-tight font-bold text-strong sm:text-4xl">
+        <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,3.6rem)] leading-[0.98] font-normal tracking-[-0.025em] text-strong">
           Choose a demo profile first.
         </h1>
         <p className="mt-4 text-base leading-7 text-body">
@@ -230,9 +225,7 @@ function MySparksWorkspace({
     const wasPublished = editor.spark.status === 'published'
     const response = await updateSpark(sparkId, payload)
     updateSparks((previous) =>
-      previous.map((spark) =>
-        spark.id === sparkId ? response.spark : spark,
-      ),
+      previous.map((spark) => (spark.id === sparkId ? response.spark : spark)),
     )
     setEditor(null)
     setNotice(
@@ -256,9 +249,7 @@ function MySparksWorkspace({
     try {
       const response = await updateSpark(sparkId, { status: 'published' })
       updateSparks((previous) =>
-        previous.map((item) =>
-          item.id === sparkId ? response.spark : item,
-        ),
+        previous.map((item) => (item.id === sparkId ? response.spark : item)),
       )
       setNotice(
         response.spark.moderation_state === 'allowed'
@@ -303,9 +294,7 @@ function MySparksWorkspace({
     try {
       const response = await updateSpark(sparkId, { status: 'closed' })
       updateSparks((previous) =>
-        previous.map((item) =>
-          item.id === sparkId ? response.spark : item,
-        ),
+        previous.map((item) => (item.id === sparkId ? response.spark : item)),
       )
       setConfirmCloseId(null)
       setNotice('Spark closed and kept in your history.')
@@ -323,15 +312,15 @@ function MySparksWorkspace({
 
   return (
     <section className="rise-in mx-auto max-w-5xl py-4 sm:py-8">
-      <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <header className="mb-8 flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+          <p className="text-[0.68rem] font-semibold tracking-[0.22em] text-accent uppercase">
             My Sparks
           </p>
-          <h1 className="mt-2 font-display text-3xl leading-tight font-bold text-strong sm:text-4xl">
+          <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong">
             Turn a goal into a Spark.
           </h1>
-          <p className="mt-3 text-base leading-7 text-body">
+          <p className="mt-4 text-[0.95rem] leading-7 text-body">
             Draft a specific ask, publish it when it is ready, and close it once
             you have found the right people. Every change saves to the local
             SQLite database.
@@ -373,10 +362,7 @@ function MySparksWorkspace({
         </div>
       )}
 
-      <div
-        id="my-sparks-list"
-        className="scroll-mt-36 lg:scroll-mt-28"
-      >
+      <div id="my-sparks-list" className="scroll-mt-36 lg:scroll-mt-28">
         {actionError && (
           <AlertBanner
             id="my-sparks-feedback"
@@ -401,7 +387,7 @@ function MySparksWorkspace({
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-3 rounded-panel border border-line bg-card/60 p-6 text-sm text-body"
+            className="flex items-center gap-3 rounded-none border border-line bg-card/60 p-6 text-sm text-body"
           >
             <LoaderCircle
               className="h-5 w-5 animate-spin text-accent"
@@ -414,7 +400,7 @@ function MySparksWorkspace({
         {loadState.status === 'error' && (
           <div
             role="alert"
-            className="rounded-panel border border-[#FF8A3D]/30 bg-[#FF8A3D]/[0.06] p-6 sm:p-8"
+            className="rounded-none border border-[#9a5b3f]/30 bg-[#9a5b3f]/[0.06] p-6 sm:p-8"
           >
             <p className="font-display text-xl font-semibold text-strong">
               We couldn&apos;t load your Sparks.
@@ -440,7 +426,7 @@ function MySparksWorkspace({
               <div
                 role="group"
                 aria-label="Filter Sparks by status"
-                className="flex flex-wrap gap-2"
+                className="flex flex-wrap gap-x-6 gap-y-2 border-b border-line"
               >
                 {SPARK_FILTERS.map((option) => {
                   const isActive = filter === option.value
@@ -453,18 +439,16 @@ function MySparksWorkspace({
                         setFilter(option.value)
                         setConfirmCloseId(null)
                       }}
-                      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
+                      className={`-mb-px inline-flex min-h-11 items-center gap-2 border-b-2 px-0.5 text-sm transition-colors ${
                         isActive
-                          ? 'border-brand/60 bg-brand/[0.16] text-strong'
-                          : 'border-white/12 bg-white/[0.03] text-body hover:border-white/25 hover:bg-white/[0.06] hover:text-strong'
+                          ? 'border-accent font-semibold text-strong'
+                          : 'border-transparent text-muted hover:text-strong'
                       }`}
                     >
                       {option.label}
                       <span
-                        className={`inline-flex min-w-6 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
-                          isActive
-                            ? 'bg-white/15 text-strong'
-                            : 'bg-white/[0.06] text-muted'
+                        className={`inline-flex min-w-5 items-center justify-center px-1 text-xs tabular-nums ${
+                          isActive ? 'text-accent' : 'text-muted'
                         }`}
                       >
                         {counts[option.value]}
@@ -480,16 +464,17 @@ function MySparksWorkspace({
             </div>
 
             {sparks.length === 0 ? (
-              <div className="mt-6 rounded-panel border border-dashed border-white/15 bg-card/50 p-8 text-center sm:p-12">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-accent">
+              <div className="mt-6 rounded-none border border-dashed border-line bg-card/50 p-8 text-center sm:p-12">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-none border border-line bg-panel/70 text-accent">
                   <Sparkles className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h2 className="mt-5 font-display text-2xl font-bold text-strong">
                   No Sparks yet.
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-body">
-                  A Spark is a concrete thing you want to make happen. Draft your
-                  first one — it stays private until you choose to publish it.
+                  A Spark is a concrete thing you want to make happen. Draft
+                  your first one — it stays private until you choose to publish
+                  it.
                 </p>
                 <Button className="mt-6" onClick={handleOpenCreate}>
                   <Plus className="h-4 w-4" aria-hidden="true" />
@@ -497,9 +482,12 @@ function MySparksWorkspace({
                 </Button>
               </div>
             ) : visibleSparks.length === 0 ? (
-              <div className="mt-6 rounded-panel border border-line bg-card/55 p-8 text-center">
+              <div className="mt-6 rounded-none border border-line bg-card/55 p-8 text-center">
                 <p className="text-sm leading-6 text-body">
-                  No {SPARK_STATUS_META[filter === 'all' ? 'draft' : filter].label.toLowerCase()}{' '}
+                  No{' '}
+                  {SPARK_STATUS_META[
+                    filter === 'all' ? 'draft' : filter
+                  ].label.toLowerCase()}{' '}
                   Sparks right now.
                 </p>
                 <Button
@@ -549,10 +537,7 @@ function MySparksWorkspace({
   )
 }
 
-export function MySparksView({
-  session,
-  onSparksChanged,
-}: MySparksViewProps) {
+export function MySparksView({ session, onSparksChanged }: MySparksViewProps) {
   if (!session.authenticated) {
     return <MySparksSignedOut />
   }

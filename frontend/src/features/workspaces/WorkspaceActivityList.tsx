@@ -10,7 +10,10 @@ import {
   Trash2,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { formatRelativeTime, formatWorkspaceDateTime } from '../../lib/workspaces'
+import {
+  formatRelativeTime,
+  formatWorkspaceDateTime,
+} from '../../lib/workspaces'
 import type { WorkspaceActivity } from '../../types'
 
 const ACTIVITY_META: Record<
@@ -19,7 +22,7 @@ const ACTIVITY_META: Record<
 > = {
   workspace_created: {
     icon: FolderKanban,
-    iconClasses: 'text-[#B9F3FC]',
+    iconClasses: 'text-[#7e432c]',
     bubbleClasses: 'border-accent/25 bg-accent/10',
   },
   workspace_updated: {
@@ -29,12 +32,12 @@ const ACTIVITY_META: Record<
   },
   workspace_completed: {
     icon: Check,
-    iconClasses: 'text-[#C8F7DD]',
-    bubbleClasses: 'border-[#4ADE80]/25 bg-[#4ADE80]/10',
+    iconClasses: 'text-[#3f5239]',
+    bubbleClasses: 'border-[#5f7355]/25 bg-[#5f7355]/10',
   },
   workspace_reopened: {
     icon: RefreshCw,
-    iconClasses: 'text-[#B9F3FC]',
+    iconClasses: 'text-[#7e432c]',
     bubbleClasses: 'border-accent/25 bg-accent/10',
   },
   task_created: {
@@ -44,18 +47,18 @@ const ACTIVITY_META: Record<
   },
   task_updated: {
     icon: Pencil,
-    iconClasses: 'text-[#FDE68A]',
-    bubbleClasses: 'border-[#FBBF24]/25 bg-[#FBBF24]/10',
+    iconClasses: 'text-[#7a5722]',
+    bubbleClasses: 'border-[#a67c3d]/25 bg-[#a67c3d]/10',
   },
   task_completed: {
     icon: Check,
-    iconClasses: 'text-[#C8F7DD]',
-    bubbleClasses: 'border-[#4ADE80]/25 bg-[#4ADE80]/10',
+    iconClasses: 'text-[#3f5239]',
+    bubbleClasses: 'border-[#5f7355]/25 bg-[#5f7355]/10',
   },
   task_deleted: {
     icon: Trash2,
-    iconClasses: 'text-[#FFC59E]',
-    bubbleClasses: 'border-[#FF8A3D]/25 bg-[#FF8A3D]/10',
+    iconClasses: 'text-[#7e432c]',
+    bubbleClasses: 'border-[#9a5b3f]/25 bg-[#9a5b3f]/10',
   },
   note_added: {
     icon: FileText,
@@ -64,30 +67,30 @@ const ACTIVITY_META: Record<
   },
   note_updated: {
     icon: FileText,
-    iconClasses: 'text-[#FDE68A]',
-    bubbleClasses: 'border-[#FBBF24]/25 bg-[#FBBF24]/10',
+    iconClasses: 'text-[#7a5722]',
+    bubbleClasses: 'border-[#a67c3d]/25 bg-[#a67c3d]/10',
   },
   note_deleted: {
     icon: Trash2,
-    iconClasses: 'text-[#FFC59E]',
-    bubbleClasses: 'border-[#FF8A3D]/25 bg-[#FF8A3D]/10',
+    iconClasses: 'text-[#7e432c]',
+    bubbleClasses: 'border-[#9a5b3f]/25 bg-[#9a5b3f]/10',
   },
   resource_added: {
     icon: Link2,
-    iconClasses: 'text-[#B9F3FC]',
+    iconClasses: 'text-[#7e432c]',
     bubbleClasses: 'border-accent/25 bg-accent/10',
   },
   resource_removed: {
     icon: Trash2,
-    iconClasses: 'text-[#FFC59E]',
-    bubbleClasses: 'border-[#FF8A3D]/25 bg-[#FF8A3D]/10',
+    iconClasses: 'text-[#7e432c]',
+    bubbleClasses: 'border-[#9a5b3f]/25 bg-[#9a5b3f]/10',
   },
 }
 
 const FALLBACK_META = {
   icon: Activity,
   iconClasses: 'text-body',
-  bubbleClasses: 'border-white/10 bg-white/[0.04]',
+  bubbleClasses: 'border-line bg-panel/60',
 }
 
 export function WorkspaceActivityList({
@@ -97,7 +100,7 @@ export function WorkspaceActivityList({
 }) {
   if (items.length === 0) {
     return (
-      <p className="rounded-card border border-dashed border-white/12 px-4 py-6 text-center text-sm text-muted">
+      <p className="rounded-none border border-dashed border-line px-4 py-6 text-center text-sm text-muted">
         No activity has been recorded yet.
       </p>
     )
@@ -111,7 +114,7 @@ export function WorkspaceActivityList({
         return (
           <li key={item.id} className="flex gap-3 py-3.5 first:pt-0 last:pb-0">
             <span
-              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${meta.bubbleClasses} ${meta.iconClasses}`}
+              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-none border ${meta.bubbleClasses} ${meta.iconClasses}`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>

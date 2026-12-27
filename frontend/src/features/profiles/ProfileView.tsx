@@ -23,14 +23,14 @@ export function ProfileView({
   if (!session.authenticated) {
     return (
       <section className="rise-in mx-auto max-w-2xl py-4 sm:py-8">
-        <div className="rounded-panel border border-line bg-card/70 p-6 shadow-card backdrop-blur-xl sm:p-10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-brand-soft">
+        <div className="rounded-none border border-line bg-card/70 p-6 sm:p-10">
+          <span className="flex h-12 w-12 items-center justify-center rounded-none border border-line bg-panel/70 text-brand-soft">
             <UserRound className="h-6 w-6" aria-hidden="true" />
           </span>
-          <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+          <p className="mt-8 text-[0.68rem] font-semibold tracking-[0.22em] text-accent uppercase">
             Profile
           </p>
-          <h1 className="mt-3 font-display text-3xl leading-tight font-bold text-strong sm:text-4xl">
+          <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,3.6rem)] leading-[0.98] font-normal tracking-[-0.025em] text-strong">
             Choose a demo profile first.
           </h1>
           <p className="mt-4 text-base leading-7 text-body">
@@ -51,14 +51,14 @@ export function ProfileView({
 
   return (
     <section className="rise-in mx-auto max-w-4xl py-4 sm:py-8">
-      <div className="mb-8 max-w-2xl">
-        <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-brand-soft uppercase">
+      <div className="mb-8 max-w-2xl border-b border-line pb-8">
+        <p className="text-[0.68rem] font-semibold tracking-[0.22em] text-accent uppercase">
           Profile
         </p>
-        <h1 className="mt-2 font-display text-3xl leading-tight font-bold text-strong sm:text-4xl">
+        <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.96] font-normal tracking-[-0.028em] text-strong">
           Your profile, your words.
         </h1>
-        <p className="mt-3 text-base leading-7 text-body">
+        <p className="mt-4 text-[0.95rem] leading-7 text-body">
           Update how you show up in the workspace. Your details, skills, and
           preferences save directly to the local SQLite database.
         </p>
@@ -70,9 +70,7 @@ export function ProfileView({
         onProfileUpdated={onProfileUpdated}
       />
 
-      {actionError && (
-        <AlertBanner className="mt-5">{actionError}</AlertBanner>
-      )}
+      {actionError && <AlertBanner className="mt-5">{actionError}</AlertBanner>}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <a href="#/" className={buttonClasses('secondary')}>

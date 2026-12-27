@@ -1,10 +1,7 @@
 import { useId } from 'react'
 import { Check } from 'lucide-react'
 import { FieldError } from './FieldError'
-import {
-  FIELD_HINT_CLASSES,
-  FIELD_LABEL_CLASSES,
-} from '../lib/formStyles'
+import { FIELD_HINT_CLASSES, FIELD_LABEL_CLASSES } from '../lib/formStyles'
 
 interface CheckboxPillOption<T extends string> {
   value: T
@@ -75,7 +72,9 @@ export function CheckboxPills<T extends string>({
           return (
             <label
               key={option.value}
-              className={disabled ? 'relative block' : 'relative block cursor-pointer'}
+              className={
+                disabled ? 'relative block' : 'relative block cursor-pointer'
+              }
             >
               <input
                 type="checkbox"
@@ -86,13 +85,13 @@ export function CheckboxPills<T extends string>({
                 disabled={disabled}
                 className="peer sr-only"
               />
-              <span className="flex min-h-11 items-start gap-2.5 rounded-card border border-white/12 bg-canvas/40 px-3.5 py-2.5 text-sm leading-5 text-body transition-colors hover:border-white/25 hover:bg-white/[0.04] peer-checked:border-brand/55 peer-checked:bg-brand/[0.12] peer-checked:text-strong peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+              <span className="flex min-h-11 items-start gap-2.5 rounded-none border border-line bg-canvas/40 px-3.5 py-2.5 text-sm leading-5 text-body transition-colors hover:border-line-strong hover:bg-panel/70 peer-checked:border-brand/55 peer-checked:bg-brand/[0.12] peer-checked:text-strong peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
+                  className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-none border transition-colors ${
                     checked
-                      ? 'border-brand bg-brand text-white'
-                      : 'border-white/20 bg-white/[0.03] text-transparent'
+                      ? 'border-brand bg-brand text-accent-fg'
+                      : 'border-line-strong bg-panel/60 text-transparent'
                   }`}
                 >
                   <Check className="h-3 w-3" strokeWidth={3} />

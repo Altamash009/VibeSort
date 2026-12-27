@@ -13,10 +13,10 @@ interface AlertBannerProps {
 
 const TONE_CLASSES: Record<AlertTone, string> = {
   error:
-    'border-[#FF8A3D]/30 bg-[#FF8A3D]/10 text-[#FFD7BD] [&_svg]:text-[#FFC59E]',
+    'border-[#8c3b2e]/35 bg-[#8c3b2e]/[0.06] text-[#7e3327] [&_svg]:text-[#7e3327]',
   success:
-    'border-[#4ADE80]/25 bg-[#4ADE80]/[0.08] text-[#C8F7DD] [&_svg]:text-[#86EFAC]',
-  info: 'border-accent/25 bg-accent/[0.06] text-[#B9F3FC] [&_svg]:text-accent',
+    'border-[#5f7355]/30 bg-[#5f7355]/[0.08] text-[#3f5239] [&_svg]:text-[#4f6547]',
+  info: 'border-accent/25 bg-accent/[0.06] text-[#6d3a26] [&_svg]:text-accent',
 }
 
 const TONE_ICONS = {
@@ -38,7 +38,7 @@ export function AlertBanner({
     <div
       id={id}
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-2.5 rounded-card border px-4 py-3 text-sm leading-6 ${TONE_CLASSES[tone]} ${className}`}
+      className={`flex items-start gap-2.5 rounded-none border px-4 py-3 text-sm leading-6 ${TONE_CLASSES[tone]} ${className}`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <div className="min-w-0 flex-1">{children}</div>
@@ -47,7 +47,7 @@ export function AlertBanner({
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss message"
-          className="-my-2 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-current transition-colors hover:bg-white/[0.08]"
+          className="-my-2 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-none text-current transition-colors hover:bg-panel"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
