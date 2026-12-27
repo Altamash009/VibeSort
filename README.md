@@ -105,7 +105,7 @@ Optional Gemma reranking runs only on the top `LLM_MATCHING_TOP_K` (default 15) 
 ## Verification
 
 ```powershell
-# Backend tests (85 passing)
+# Backend tests (95 passing)
 cd backend
 uv run pytest -q
 
@@ -117,7 +117,7 @@ npm run build
 
 Verified in this environment:
 
-- Backend suite: **85 passed** — coverage across the full feature set, including profiles, Sparks, discovery, matching, optional LLM grounding/fallback/cache, messaging, workspaces, Connections, and Workspace Intelligence permissions and resilience.
+- Backend suite: **95 passed** — coverage across the full feature set, including profiles, Sparks, discovery, matching, optional LLM grounding/fallback/cache, messaging, workspaces, Connections, Workspace Intelligence permissions and resilience, and deployment configuration (exact credentialed CORS, cross-origin session cookies, safe local defaults).
 - Frontend: `npm run build` succeeds (TypeScript + Vite); `npm run lint` reports **no errors** and 7 advisory React hook warnings in `AppShell.tsx`, `App.tsx`, `ConnectionsView.tsx`, and `MessagesView.tsx`.
 - Local model and embeddings: `prepare-model` succeeded; `backfill-embeddings` processed and activated version `embedv_4b1ffb6388454e539f9154cc` with 8/8 profile and 14/14 Spark vectors ready.
 - Live hybrid API (through Vite proxy, Maya session): `ranking_mode: "hybrid"`, first Spark compatibility `62.0`, first match `Technical co-founder for a climate logistics startup`; `metadata.llm.status` reported `not_configured` when no key was configured.
@@ -170,7 +170,7 @@ VibeSort/
 │   │   ├── schema.sql       # Canonical versioned DDL (14 tables)
 │   │   └── tag_extraction.py, spark_assistant.py, moderation.py, feedback.py # Out-of-scope future-module stubs
 │   ├── fixtures/            # Synthetic profiles and Sparks
-│   ├── tests/               # Backend tests (85 passing)
+│   ├── tests/               # Backend tests (95 passing)
 │   ├── README.md            # Backend details, API, and schema/auth notes
 │   └── uv.lock
 ├── frontend/
@@ -247,6 +247,6 @@ The planned feature set is complete. The following capabilities sit deliberately
 ## Documentation
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — approved architecture, data model, matching policy, and roadmap
-- [`backend/README.md`](backend/README.md) — backend setup, schema details, auth notes, AI module map
+- [`backend/README.md`](backend/README.md) — backend setup, schema details, auth notes, AI module map, and Render deployment settings
 - [`frontend/README.md`](frontend/README.md) — frontend setup, warm editorial design system, routes, and accessibility
 - [`Design.md`](Design.md) — supplied visual design reference for the warm editorial direction

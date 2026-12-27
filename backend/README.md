@@ -6,7 +6,7 @@ Local-first Flask API for VibeSort, a Spark discovery and collaboration prototyp
 
 ## Requirements
 
-- Python 3.13 (the project pins `3.13` in `.python-version`)
+- Python 3.13 (the project pins `3.13.7` in `.python-version`)
 - [uv](https://docs.astral.sh/uv/)
 - Network access once for `prepare-model` to download the FastEmbed ONNX artifacts (about 90 MB). Discovery itself runs offline from local artifacts and stored vectors.
 - No paid services, Firebase, cloud database, or mandatory external API is required.
@@ -48,8 +48,10 @@ Settings come from process environment variables, an optional ignored `backend/.
 | `VIBESORT_DATABASE_PATH` | `instance/vibesort.db` | SQLite database file. |
 | `VIBESORT_MODEL_CACHE_DIR` | `instance/models` | Persistent local cache used by `prepare-model`, backfill, and vector search metadata. |
 | `VIBESORT_FIXTURES_DIR` | `fixtures/` | Synthetic demo profile/Spark fixtures. |
-| `VIBESORT_SESSION_COOKIE_SECURE` | `false` | Set to `true` only behind HTTPS. Local dev is HTTP. |
+| `VIBESORT_SESSION_COOKIE_SECURE` | `false` | Marks the demo-session cookie `Secure`. Set `true` on HTTPS deployments; local HTTP dev keeps it `false`. |
+| `VIBESORT_SESSION_COOKIE_SAMESITE` | `Lax` | `Lax`, `Strict`, or `None`. Use `None` with `VIBESORT_SESSION_COOKIE_SECURE=true` for a cross-origin HTTPS frontend. `None` without `Secure` is rejected. |
 | `VIBESORT_SESSION_LIFETIME_DAYS` | `7` | Persistent demo-session lifetime. |
+| `VIBESORT_CORS_ORIGINS` | empty | Comma-separated exact frontend origins allowed to make credentialed `/api/*` requests. Empty disables CORS. Wildcards, credentials, paths, queries, and fragments are rejected. |
 | `LLM_PROVIDER` | `gemini` | Optional reranking provider. Only `gemini` is accepted. |
 | `LLM_MODEL` | `gemma-4-26b-a4b-it` | Gemma model identifier used for grounded reranking. |
 | `GEMINI_API_KEY` | empty | Optional server-side key. When absent, discovery runs deterministically and reports `llm_status: "not_configured"`. |
@@ -59,6 +61,42 @@ Settings come from process environment variables, an optional ignored `backend/.
 | `LLM_MATCHING_TIMEOUT_SECONDS` | `20` | Per-request provider timeout; failures fall back deterministically. |
 
 All runtime files live under `backend/instance/`, which is ignored by Git.
+
+## Deploying the backend on Render
+
+The API can run as a free Render Web Service. The WSGI entry point is `wsgi:app` (`backend/wsgi.py` calls `create_app()`).
+
+- **Root directory:** `backend`
+- **Runtime:** Python
+- **Build command:**
+
+  ```bash
+  uv sync --locked --no-dev && uv run --no-sync flask --app app setup-demo && uv run --no-sync flask --app app prepare-model && uv run --no-sync flask --app app backfill-embeddings
+  ```
+
+- **Start command:**
+
+  ```bash
+  uv run --no-sync flask --app app setup-demo && uv run --no-sync flask --app app prepare-model && uv run --no-sync flask --app app backfill-embeddings && uv run --no-sync gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 wsgi:app
+  ```
+
+- **Health check path:** `/api/health`
+- **Environment variables:**
+
+  | Variable | Value | Notes |
+  |---|---|---|
+  | `PYTHON_VERSION` | `3.13.7` | Required. `prepare-model` rejects other Python versions. |
+  | `UV_VERSION` | `0.12.15` | Pins the uv version used by the build and start commands. |
+  | `VIBESORT_SECRET_KEY` | generated secret | Long random value used to sign session cookies. Set it explicitly so sessions survive restarts. |
+  | `VIBESORT_SESSION_COOKIE_SECURE` | `true` | Render serves HTTPS. |
+  | `VIBESORT_SESSION_COOKIE_SAMESITE` | `None` | Allows the session cookie on cross-origin frontend requests when paired with `Secure`. |
+  | `VIBESORT_CORS_ORIGINS` | `https://<frontend-service>.onrender.com` | Exact frontend origin(s), comma-separated if more than one. No wildcard or trailing path. |
+  | `GEMINI_API_KEY` | optional secret | Backend-only. Leave unset to keep deterministic fallback behavior. Never expose it to the frontend. |
+
+- **Startup behavior:** `setup-demo`, `prepare-model`, and `backfill-embeddings` are safe to repeat. Re-running them preserves existing rows, reuses the local model cache, and reports zero new rows once setup is complete. The start chain repeats the preparation steps so a replacement instance can rebuild its database and vectors on boot.
+- **Cross-origin frontend follow-up (not changed in this backend pass):** point the frontend API base at `https://<backend-service>.onrender.com/api` and send fetch requests with credentials included (`credentials: "include"`). Credentialed CORS is limited to `/api/*` for the exact `VIBESORT_CORS_ORIGINS` origins, with `GET`, `HEAD`, `POST`, `PATCH`, `DELETE`, and `OPTIONS` allowed and `Accept`/`Content-Type` allowed request headers. A same-origin `/api` proxy does not need CORS.
+- **Free-tier storage limit:** Render free web services have an ephemeral filesystem and spin down after inactivity. User-created or edited data and the SQLite database do not survive a restart, redeploy, or spin-down; the start chain restores the seeded demo state. Persistent storage requires a paid disk or external database and is outside this free demo setup.
+- **Memory note:** one Gunicorn worker with two threads fits the free 512 MB tier; if memory is tight, use `--threads 1`.
 
 ## Maintenance commands
 
@@ -82,7 +120,7 @@ To explicitly reset the demo database, stop the backend and delete `backend/inst
 | `GET /api/health` | Database/schema status, actual record counts and Spark status counts, encoder status, vector-search status, active embedding version, and embedding coverage. Reports `ok` once prepared/backfilled, or honest `not_prepared`/`not_implemented` states on fresh environments. |
 | `GET /api/profiles` | Seeded demo-profile directory used by the identity selector. |
 | `GET /api/session` | Reads the signed-cookie demo identity and returns the current profile from SQLite. |
-| `POST /api/session` | Body `{"profile_id": "profile_maya_chen"}`. Selects a seeded profile, refreshes `last_active_at`, and sets a persistent, HTTP-only, `SameSite=Lax` signed cookie. |
+| `POST /api/session` | Body `{"profile_id": "profile_maya_chen"}`. Selects a seeded profile, refreshes `last_active_at`, and sets a persistent, HTTP-only signed cookie. Local development defaults to `SameSite=Lax`; cross-origin HTTPS deployments use `SameSite=None` and `Secure`. |
 | `DELETE /api/session` | Clears the demo session. |
 | `GET /api/me/profile` | Requires a session; returns `{"profile": ...}` loaded from SQLite. |
 | `PATCH /api/me/profile` | Requires a session; validates and normalizes editable profile fields, saves them, and updates `last_active_at`. Returns the updated profile. Semantic edits make the stored embedding outdated; rerun `backfill-embeddings` to refresh it. |
@@ -277,7 +315,7 @@ These modules still raise `NotImplementedError` rather than pretending to work:
 uv run pytest
 ```
 
-The suite currently has **71 passing tests** (`57` covering Day 1–4 capabilities plus `14` Day 5 workspace tests). Coverage includes profiles, Sparks, discovery, conversations, messages, unread state, workspace creation/membership, private access, duplicate prevention, task/note/resource CRUD, URL validation, completion/reopen permissions and read-only gating, activity ordering/pagination, cross-workspace isolation, and all Day 1–5 requirements.
+The suite currently has **95 passing tests**. Coverage includes profiles, Sparks, discovery, matching, conversations, messages, unread state, workspaces, Connections, Workspace Intelligence, permissions, resilience, and backend deployment configuration: exact CORS origin matching, preflight handling, credentialed cross-origin session cookies, secure local defaults, and rejection of unsafe deployment values.
 
 ## Project layout
 
@@ -287,6 +325,7 @@ backend/
 ├── uv.lock
 ├── .python-version
 ├── .env.example
+├── wsgi.py               # production WSGI entry point (app = create_app())
 ├── app/
 │   ├── __init__.py       # app factory, error handlers, CLI commands
 │   ├── config.py         # environment settings

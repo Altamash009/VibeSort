@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from datetime import timedelta
 from typing import Any
 
 import click
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.exceptions import HTTPException
 
@@ -231,7 +233,7 @@ def create_app(config: Mapping[str, Any] | None = None) -> Flask:
         SECRET_KEY=settings.secret_key,
         SESSION_COOKIE_NAME=DEMO_SESSION_COOKIE_NAME,
         SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SAMESITE=settings.session_cookie_samesite,
         SESSION_COOKIE_SECURE=settings.session_cookie_secure,
         PERMANENT_SESSION_LIFETIME=timedelta(days=settings.session_lifetime_days),
         TESTING=settings.testing,
@@ -239,6 +241,23 @@ def create_app(config: Mapping[str, Any] | None = None) -> Flask:
     )
     app.json.sort_keys = False
     app.json.ensure_ascii = False
+
+    if settings.cors_origins:
+        CORS(
+            app,
+            resources={
+                r"/api/.*": {
+                    "origins": [
+                        re.compile(rf"\A{re.escape(origin)}\Z", re.IGNORECASE)
+                        for origin in settings.cors_origins
+                    ]
+                }
+            },
+            supports_credentials=True,
+            allow_headers=["Accept", "Content-Type"],
+            methods=["GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"],
+            max_age=600,
+        )
 
     database = Database(settings.database_path)
     app.extensions["vibesort_db"] = database

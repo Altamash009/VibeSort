@@ -12,8 +12,11 @@ import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
+from urllib.parse import urlsplit
 
 from .constants import DEMO_SESSION_LIFETIME_DAYS
+
+_SAMESITE_VALUES = {"lax": "Lax", "strict": "Strict", "none": "None"}
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,8 @@ class Settings:
     session_cookie_secure: bool
     session_lifetime_days: int
     testing: bool
+    session_cookie_samesite: str = "Lax"
+    cors_origins: tuple[str, ...] = ()
     llm_provider: str = "gemini"
     llm_model: str = "gemma-4-26b-a4b-it"
     gemini_api_key: str | None = field(default=None, repr=False)
@@ -119,6 +124,88 @@ def _parse_positive_float(name: str, default: float, *, override: Any = None) ->
     return parsed
 
 
+def _parse_samesite(*, override: Any = None) -> str:
+    name = "VIBESORT_SESSION_COOKIE_SAMESITE"
+    raw = override if override is not None else _env_value(name)
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return "Lax"
+    if not isinstance(raw, str):
+        raise ValueError(f"{name} must be one of Lax, Strict, or None, got {raw!r}.")
+    normalized = raw.strip().lower()
+    if normalized not in _SAMESITE_VALUES:
+        raise ValueError(f"{name} must be one of Lax, Strict, or None, got {raw!r}.")
+    return _SAMESITE_VALUES[normalized]
+
+
+def _normalize_origin(raw: str) -> str:
+    value = raw.strip()
+    if value == "*":
+        raise ValueError(
+            "VIBESORT_CORS_ORIGINS must list exact origins; '*' is not allowed."
+        )
+    if any(character.isspace() for character in value):
+        raise ValueError(f"VIBESORT_CORS_ORIGINS contains an invalid origin {value!r}.")
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+    except ValueError as exc:
+        raise ValueError(
+            f"VIBESORT_CORS_ORIGINS contains an invalid origin {value!r}."
+        ) from exc
+    scheme = parts.scheme.lower()
+    host = parts.hostname
+    if scheme not in {"http", "https"} or not host:
+        raise ValueError(
+            f"VIBESORT_CORS_ORIGINS entries must be http(s) origins, got {value!r}."
+        )
+    if (
+        parts.username is not None
+        or parts.password is not None
+        or parts.path not in {"", "/"}
+        or parts.query
+        or parts.fragment
+    ):
+        raise ValueError(
+            "VIBESORT_CORS_ORIGINS entries must be scheme://host[:port] origins "
+            f"without credentials, paths, queries, or fragments, got {value!r}."
+        )
+    if port is not None and port <= 0:
+        raise ValueError(
+            f"VIBESORT_CORS_ORIGINS contains an invalid origin {value!r}."
+        )
+    formatted_host = f"[{host}]" if ":" in host else host
+    default_port = (scheme == "http" and port == 80) or (
+        scheme == "https" and port == 443
+    )
+    if port is None or default_port:
+        return f"{scheme}://{formatted_host}"
+    return f"{scheme}://{formatted_host}:{port}"
+
+
+def _parse_cors_origins(*, override: Any = None) -> tuple[str, ...]:
+    name = "VIBESORT_CORS_ORIGINS"
+    raw = override if override is not None else _env_value(name)
+    if raw is None:
+        return ()
+    if isinstance(raw, str):
+        items = raw.split(",")
+    elif isinstance(raw, (list, tuple, set, frozenset)):
+        items = [str(item) for item in raw]
+    else:
+        raise ValueError(
+            f"{name} must be a comma-separated list of origins, got {raw!r}."
+        )
+    origins: list[str] = []
+    for item in items:
+        value = item.strip()
+        if not value:
+            continue
+        normalized = _normalize_origin(value)
+        if normalized not in origins:
+            origins.append(normalized)
+    return tuple(origins)
+
+
 def _load_or_create_secret(instance_dir: Path) -> str:
     secret_path = instance_dir / "secret_key"
     if secret_path.is_file():
@@ -181,6 +268,18 @@ def load_settings(overrides: Mapping[str, Any] | None = None) -> Settings:
         session_lifetime_days = _parse_positive_int(
             "VIBESORT_SESSION_LIFETIME_DAYS", DEMO_SESSION_LIFETIME_DAYS
         )
+
+    session_cookie_samesite = _parse_samesite(
+        override=override_values.get("SESSION_COOKIE_SAMESITE")
+    )
+    if session_cookie_samesite == "None" and not session_cookie_secure:
+        raise ValueError(
+            "VIBESORT_SESSION_COOKIE_SAMESITE=None requires "
+            "VIBESORT_SESSION_COOKIE_SECURE=true."
+        )
+    cors_origins = _parse_cors_origins(
+        override=override_values.get("CORS_ORIGINS")
+    )
 
     raw_provider = override_values.get("LLM_PROVIDER")
     llm_provider = str(
@@ -248,6 +347,8 @@ def load_settings(overrides: Mapping[str, Any] | None = None) -> Settings:
         session_cookie_secure=session_cookie_secure,
         session_lifetime_days=session_lifetime_days,
         testing=testing,
+        session_cookie_samesite=session_cookie_samesite,
+        cors_origins=cors_origins,
         llm_provider=llm_provider,
         llm_model=llm_model,
         gemini_api_key=gemini_api_key,
