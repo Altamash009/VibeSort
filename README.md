@@ -249,4 +249,3 @@ The planned feature set is complete. The following capabilities sit deliberately
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — approved architecture, data model, matching policy, and roadmap
 - [`backend/README.md`](backend/README.md) — backend setup, schema details, auth notes, AI module map, and Render deployment settings
 - [`frontend/README.md`](frontend/README.md) — frontend setup, warm editorial design system, routes, and accessibility
-- [`Design.md`](Design.md) — supplied visual design reference for the warm editorial direction
