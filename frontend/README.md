@@ -2,7 +2,7 @@
 
 The React 19 + TypeScript + Vite + Tailwind CSS v4 client for VibeSort. It uses a warm, editorial, photography-led design: terracotta and parchment tones, sharp corners, Cormorant Garamond display type, Manrope body type, and a single responsive layout shared by every route.
 
-The frontend talks to the Flask API under `/api`. In development Vite proxies `/api` to `http://127.0.0.1:5000` by default.
+The frontend talks to the Flask API under `/api`. In development Vite proxies `/api` to `http://127.0.0.1:5000` by default. For Render Static Site deployment, set `VITE_API_BASE_URL=https://vibesort-api.onrender.com/api` at build time; see [`.env.example`](.env.example).
 
 ## Run locally
 
@@ -17,7 +17,8 @@ npm run lint       # oxlint
 
 - Start the backend first (`uv run flask --app app run --port 5000` from `backend/`); see the root [README](../README.md) and [backend/README.md](../backend/README.md).
 - `VITE_API_PROXY_TARGET` overrides the Vite dev proxy target (default `http://127.0.0.1:5000`).
-- No frontend API key or secret is needed. The demo session is a cookie managed by the backend, so API requests use `credentials: 'same-origin'`.
+- No frontend API key or secret is needed. The demo session is a cookie managed by the backend, so API requests use `credentials: 'include'`.
+- Local default: `VITE_API_BASE_URL=/api`. Production (Render): set `VITE_API_BASE_URL=https://vibesort-api.onrender.com/api` in the Static Site environment. Build command: `npm ci && npm run build`; publish directory: `dist`; add a Render rewrite rule `/*` to `/index.html` (Rewrite) for client-side routes.
 
 ## Design system
 

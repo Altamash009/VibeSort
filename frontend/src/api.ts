@@ -75,8 +75,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   try {
     response = await fetch(`${API_BASE}${path}`, {
-      credentials: 'same-origin',
       ...init,
+      credentials: 'include',
       headers: {
         Accept: 'application/json',
         ...(init.body ? { 'Content-Type': 'application/json' } : {}),
@@ -86,7 +86,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiRequestError(
       0,
       'network_error',
-      'Could not reach the VibeSort API. Make sure the backend is running on port 5000.',
+      'Could not reach the VibeSort API. Check your connection and try again.',
     )
   }
 
